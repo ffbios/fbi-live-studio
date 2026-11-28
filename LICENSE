@@ -1,0 +1,28 @@
+FBI Live Studio
+Copyright (c) 2026 Film Beyond Imagination (FBI). All rights reserved.
+
+FBI Live Studio is free to download and use, for churches, events, businesses
+and personal productions. It is proprietary software: you may not copy,
+modify, reverse-engineer, decompile, resell, rebrand or redistribute it, or
+any part of its source code, without written permission from Film Beyond
+Imagination (FBI). Download it only from the official FBI Live Studio website.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL FILM BEYOND IMAGINATION (FBI) BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party components
+
+The installers include FFmpeg (https://ffmpeg.org), a separate program licensed
+under the GNU General Public License v3. Its source code is available from
+https://ffmpeg.org and from the ffmpeg-static project.
+
+NDI® support uses the NDI SDK and runtime from Vizrt NDI AB, under the NDI SDK
+license (https://ndi.video/sdk-license). NDI® is a registered trademark of Vizrt
+NDI AB. The NDI add-on (grandiose) is licensed under the Apache License 2.0.
+
+FBI Call uses PeerJS, licensed under the MIT licence (see call/PEERJS-LICENSE on the website).
+
+Built-in Bible texts are public-domain translations. Licensed Bible versions
+added online stay under their publishers' terms.

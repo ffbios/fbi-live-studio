@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FBI Live — Join as a guest</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#0d0f12;--panel:#15181c;--panel2:#1b1e23;--line:#2c3138;--text:#e7e9ec;--mute:#9399a3;--gold:#d8b450;--red:#e5484d;--green:#30a46c}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button,select,input{font:inherit;color:inherit}
+  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .mark{width:28px;height:28px;border-radius:7px;background:#060708;border:1px solid var(--line);position:relative}
+  .mark:before{content:"";position:absolute;left:7px;top:6px;width:3px;height:14px;background:var(--gold);border-radius:1px}
+  .mark:after{content:"";position:absolute;left:13px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .brand b{letter-spacing:.04em} .brand b em{font-style:normal;color:var(--gold)} .brand span{color:var(--mute)}
+  h1{font-size:20px;margin:0 0 4px} p{color:var(--mute);margin:0 0 14px}
+  video{display:block;width:100%;background:#000;border-radius:10px;aspect-ratio:16/9;object-fit:cover}
+  .self{transform:scaleX(-1)}
+  label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px;font-weight:600}
+  input,select{width:100%;height:42px;border-radius:9px;border:1px solid var(--line);background:#0a0b0d;padding:0 12px}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  .go{width:100%;height:48px;margin-top:16px;border:0;border-radius:10px;background:var(--gold);color:#17130a;font-weight:700;font-size:16px}
+  .go:disabled{opacity:.5}
+  .err{color:#ff8b87;margin-top:10px;font-size:13px}
+  /* in call */
+  .room{position:fixed;inset:0;display:none;flex-direction:column;background:#000}
+  .room.on{display:flex}
+  .room .main{flex:1;position:relative;min-height:0}
+  .room .main video{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:contain;aspect-ratio:auto}
+  .room .pip{position:absolute;right:14px;top:14px;width:min(28vw,220px);border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #222;transition:box-shadow .2s}
+  .room .pip video{aspect-ratio:16/9;border-radius:0}
+  .room.live .pip{box-shadow:0 0 0 4px var(--red)}
+  .room.preview .pip{box-shadow:0 0 0 4px var(--green)}
+  .tally{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:20px;font-weight:700;font-size:13px;letter-spacing:.08em;background:rgba(0,0,0,.6);color:var(--mute)}
+  .room.live .tally{background:var(--red);color:#fff}
+  .room.preview .tally{background:var(--green);color:#fff}
+  .msg{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#17130a;padding:10px 16px;border-radius:10px;font-weight:600;max-width:90%;display:none}
+  .bar{display:flex;gap:10px;justify-content:center;padding:12px;background:#0b0c0e;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .bar button{height:46px;min-width:46px;padding:0 16px;border-radius:23px;border:0;background:#24282e;font-weight:600}
+  .bar button.off{background:#3a1a1a;color:#ff8b87}
+  .bar .leave{background:var(--red);color:#fff}
+  .waiting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="wrap" id="lobby">
+  <div class="card">
+    <div class="brand"><span class="mark"></span><b>FBI <em>LIVE</em></b><span>Guest</span></div>
+    <h1>Join the live show</h1>
+    <p>Check your camera and microphone, type your name, then press Join. The studio decides when you go on air.</p>
+    <video id="self" class="self" autoplay muted playsinline></video>
+    <label for="name">Your name (shown on screen)</label>
+    <input id="name" maxlength="40" placeholder="e.g. Pastor Ama Owusu" autocomplete="name">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div><label for="cam">Camera</label><select id="cam"></select></div>
+      <div><label for="mic">Microphone</label><select id="mic"></select></div>
+    </div>
+    <button class="go" id="join" disabled>Join</button>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<div class="room" id="room">
+  <div class="main">
+    <video id="ret" autoplay playsinline></video>
+    <div class="waiting" id="wait">Connecting to the studio…</div>
+    <div class="tally" id="tally">NOT ON AIR</div>
+    <div class="pip"><video id="self2" class="self" autoplay muted playsinline></video></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div class="bar">
+    <button id="bMic">🎙 Mic on</button>
+    <button id="bCam">📷 Camera on</button>
+    <button class="leave" id="bLeave">Leave</button>
+  </div>
+</div>
+
+<script src="peerjs.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const room = decodeURIComponent(location.hash.slice(1)).replace(/[^a-z0-9]/gi, '');
+  const err = t => { $('err').textContent = t || ''; };
+  let stream = null, peer = null, call = null, conn = null;
+  $('name').value = localStorage.getItem('fbiGuestName') || '';
+  if (!room) { err('This link is missing its room code. Ask the studio to send the link again.'); return; }
+
+  async function openMedia() {
+    const cam = $('cam').value, mic = $('mic').value;
+    stream?.getTracks().forEach(t => t.stop());
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { deviceId: cam ? { exact: cam } : undefined, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
+        audio: { deviceId: mic ? { exact: mic } : undefined, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      });
+      $('self').srcObject = stream; $('join').disabled = false; err('');
+    } catch (e) { err('Please allow the camera and microphone (look for the camera icon in the address bar), then reload this page.'); }
+  }
+  async function listDevices() {
+    const ds = await navigator.mediaDevices.enumerateDevices();
+    const fill = (sel, kind) => { const cur = sel.value; sel.innerHTML = ds.filter(d => d.kind === kind).map((d, i) => `<option value="${d.deviceId}">${(d.label || (kind === 'videoinput' ? 'Camera ' : 'Microphone ') + (i + 1)).replace(/</g, '&lt;')}</option>`).join(''); if (cur) sel.value = cur; };
+    fill($('cam'), 'videoinput'); fill($('mic'), 'audioinput');
+  }
+  $('cam').onchange = openMedia; $('mic').onchange = openMedia;
+  openMedia().then(listDevices);
+
+  $('join').onclick = () => {
+    const name = $('name').value.trim() || 'Guest';
+    localStorage.setItem('fbiGuestName', name);
+    $('join').disabled = true; err('');
+    peer = new Peer({ debug: 0 });
+    peer.on('open', () => {
+      const host = 'fbilive-' + room;
+      conn = peer.connect(host, { metadata: { name }, reliable: true });
+      conn.on('open', () => conn.send({ name }));
+      conn.on('data', d => {
+        if (d?.tally) { const r = $('room'); r.classList.toggle('live', d.tally === 'live'); r.classList.toggle('preview', d.tally === 'preview'); $('tally').textContent = d.tally === 'live' ? '● YOU ARE ON AIR' : d.tally === 'preview' ? 'GET READY' : 'NOT ON AIR'; }
+        if (d?.msg === '__bye') { leave('The studio ended your call. Thank you!'); return; }
+        if (d?.msg) { const m = $('msg'); m.textContent = d.msg; m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', 12000); }
+      });
+      call = peer.call(host, stream, { metadata: { name } });
+      call.on('stream', s => { $('ret').srcObject = s; $('wait').style.display = 'none'; });
+      call.on('close', () => leave('The call has ended.'));
+      $('lobby').style.display = 'none'; $('room').classList.add('on'); $('self2').srcObject = stream;
+    });
+    peer.on('error', e => {
+      if (e.type === 'peer-unavailable') { $('lobby').style.display = ''; $('room').classList.remove('on'); err('The studio is not ready yet. Ask them to press "Start FBI Call", then try again.'); $('join').disabled = false; peer.destroy(); }
+      else err('Connection problem: ' + (e.message || e.type));
+    });
+  };
+  $('bMic').onclick = () => { const t = stream.getAudioTracks()[0]; t.enabled = !t.enabled; $('bMic').textContent = t.enabled ? '🎙 Mic on' : '🎙 Muted'; $('bMic').classList.toggle('off', !t.enabled); };
+  $('bCam').onclick = () => { const t = stream.getVideoTracks()[0]; t.enabled = !t.enabled; $('bCam').textContent = t.enabled ? '📷 Camera on' : '📷 Camera off'; $('bCam').classList.toggle('off', !t.enabled); };
+  $('bLeave').onclick = () => leave('You left the call.');
+  function leave(text) {
+    try { call?.close(); conn?.close(); peer?.destroy(); } catch {}
+    stream?.getTracks().forEach(t => t.stop());
+    $('room').classList.remove('on'); $('lobby').style.display = '';
+    document.querySelector('.card').innerHTML = `<div class="brand"><span class="mark"></span><b>FBI <em>LIVE</em></b></div><h1>${text}</h1><p>You can close this page.</p>`;
+  }
+})();
+</script>
+</body>
+</html>

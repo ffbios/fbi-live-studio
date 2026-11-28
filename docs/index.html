@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FBI Live Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="FBI Live Studio is a free, open-source live production and church presentation studio for Windows, Mac and Linux. Switch cameras, show Bible verses and lyrics, design titles, bring in remote guests and stream to 17 platforms at once, up to 4K.">
+<meta property="og:title" content="FBI Live Studio">
+<meta property="og:description" content="One free studio for broadcast and church. Powered by Film Beyond Imagination (FBI).">
+<meta property="og:image" content="media/pitch-poster.jpg">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a broadcast control room. Sections are "channels" labelled like studio monitors (PREVIEW / PROGRAM tally);
+   the real app screenshots sit inside monitor frames. One deliberate dark look, the app's own palette. */
+:root{
+  --ink:#07090c;        /* page ground, the studio's near-black */
+  --panel:#0f1318;      /* raised surfaces */
+  --line:#1f262e;       /* hairlines and frames */
+  --paper:#eef0f3;      /* main text */
+  --mute:#99a2ac;       /* secondary text */
+  --gold:#d8b450;       /* FBI gold, the accent */
+  --gold-hi:#f0cf6a;
+  --red:#e5484d;        /* on-air tally */
+  --green:#3fb37f;      /* preview tally */
+  --display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --wrap:1180px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--gold-hi)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em;text-wrap:balance;margin:0}
+h2{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+h3{font-size:1.55rem;font-weight:700;line-height:1.05}
+p{margin:0}
+.lede{font-size:1.15rem;color:var(--mute);max-width:62ch}
+.gold{color:var(--gold)}
+kbd{font:500 .78rem var(--mono);background:#161b21;border:1px solid #2b333c;border-bottom-width:2px;border-radius:5px;padding:.1em .45em;color:var(--paper);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:rgba(7,9,12,.92)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,9,12,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);font:800 1.25rem var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:800}
+.mark{width:30px;height:30px;border-radius:7px;background:#060708;border:1px solid rgba(255,255,255,.14);position:relative;flex:none}
+.mark::before{content:"";position:absolute;left:7px;top:6px;width:3px;height:15px;background:var(--gold)}
+.mark::after{content:"";position:absolute;left:13px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 11px 0 -1px transparent}
+.mark i{position:absolute;left:13px;top:17px;width:9px;height:4px;background:var(--paper)}
+.bar nav{display:flex;gap:20px;margin-left:auto}
+.bar nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.92rem}
+.bar nav a:hover{color:var(--paper)}
+.tc{font:500 .85rem var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.tc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:.8em 1.25em;border-radius:8px;font:700 .95rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-gold{background:var(--gold);color:#0b0d10}
+.btn-gold:hover{background:var(--gold-hi)}
+.btn-line{border-color:#38414b;color:var(--paper);background:transparent}
+.btn-line:hover{border-color:var(--gold)}
+.btn small{font-weight:500;opacity:.75}
+@media (max-width:900px){.bar nav{display:none}}
+@media (max-width:520px){.tc{display:none}.bar .btn{padding:.6em .9em}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:64px 40px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 10%,rgba(216,180,80,.12),transparent 70%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px;pointer-events:none;mask-image:linear-gradient(#000 60%,transparent)}
+.hero .wrap{position:relative;display:grid;gap:44px}
+.eyebrow{font:700 .78rem var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-size:clamp(3.4rem,9.5vw,8.2rem);line-height:.86;margin-top:14px}
+.hero h1 .live{color:var(--gold)}
+.hero .lede{margin-top:22px;font-size:1.25rem;color:#c3c9d0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.cta-note{margin-top:14px;color:var(--mute);font-size:.9rem}
+.packshot{margin:0 calc(-1 * max(20px,env(safe-area-inset-left,0px)));position:relative}
+.packshot img{width:100%;height:auto;-webkit-mask-image:radial-gradient(120% 95% at 50% 45%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 95% at 50% 45%,#000 62%,transparent 100%)}
+@media (min-width:1100px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:24px}.hero .stats{grid-column:1/-1}.packshot{margin:0 -60px 0 0}.hero h1{font-size:clamp(3.4rem,6.4vw,6.6rem)}}
+.monitor{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;box-shadow:0 40px 120px -40px rgba(216,180,80,.25),0 30px 60px -30px #000}
+.monitor img{border-radius:6px;width:100%;height:auto}
+.tally{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding:6px 4px 2px;border-top:3px solid var(--red);font:700 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase}
+.tally span:first-child{color:var(--red)}
+.tally span:last-child{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:500}
+.tally.pv{border-color:var(--green)}.tally.pv span:first-child{color:var(--green)}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.stat{padding:18px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 2.4rem/1 var(--display);color:var(--paper)}
+.stat span{display:block;margin-top:6px;font-size:.82rem;color:var(--mute);line-height:1.3}
+@media (max-width:980px){.stats{grid-template-columns:repeat(4,1fr)}.stat:nth-child(4){border-right:0}.stat:nth-child(-n+4){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:nth-child(odd){border-right:1px solid var(--line)}.stat:last-child{grid-column:1/-1;border-bottom:0}}
+
+/* ---------- sections ---------- */
+section{padding-block:88px;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:16px;margin-bottom:44px;max-width:820px}
+.chan{display:inline-flex;align-items:center;gap:10px;font:700 .74rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.chan i{font:500 .72rem var(--mono);font-style:normal;letter-spacing:0;padding:.15em .55em;border-radius:4px;background:var(--red);color:#fff}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.split.flip{grid-template-columns:1fr 1.25fr}
+.split.flip .monitor{order:2}
+.split>*{min-width:0}
+@media (max-width:900px){.split,.split.flip{grid-template-columns:1fr}.split.flip .monitor{order:0}}
+.feats{display:grid;gap:22px}
+.feat h3{font-size:1.3rem;color:var(--paper);margin-bottom:6px}
+.feat p{color:#b9c0c8}
+.feat ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.feat li{position:relative;padding-left:18px;color:#b9c0c8}
+.feat li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--gold)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:48px}
+.grid3>.feat{background:var(--ink);padding:26px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid3{grid-template-columns:1fr}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 .85rem var(--body);padding:.45em .85em;border:1px solid #2b333c;border-radius:999px;color:#d6dbe0;background:#0c1015}
+.chip.on{border-color:var(--gold);color:var(--gold-hi)}
+
+/* platforms */
+.platforms{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px}
+.plat{border:1px solid var(--line);border-radius:10px;padding:14px 12px;background:var(--panel);display:flex;flex-direction:column;gap:6px;min-width:0}
+.plat b{font:700 1.02rem var(--body);overflow-wrap:anywhere}
+.plat span{font:500 .7rem var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.plat .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+@media (max-width:980px){.platforms{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:600px){.platforms{grid-template-columns:repeat(2,1fr)}}
+
+/* film */
+.film{display:grid;grid-template-columns:1fr 1.6fr;gap:44px;align-items:center}
+.film>*{min-width:0}
+.film video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;aspect-ratio:16/9;height:auto}
+@media (max-width:900px){.film{grid-template-columns:1fr}}
+
+/* gallery */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.shots figure{margin:0}
+.shots img{border-radius:8px;border:1px solid var(--line);width:100%;height:auto}
+.shots figcaption{margin-top:8px;font-size:.88rem;color:var(--mute)}
+@media (max-width:760px){.shots{grid-template-columns:1fr 1fr}}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font:700 .74rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);background:var(--panel)}
+td{color:#c3c9d0}
+td:first-child{color:var(--paper);font-weight:600}
+td code{font:500 .82rem var(--mono);color:var(--gold-hi);overflow-wrap:anywhere}
+.keys td:first-child{white-space:nowrap}
+
+/* download */
+.dl-shot{width:100%;height:auto;margin:-20px 0 8px;-webkit-mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%)}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.os{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.os.mine{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.os h3{font-size:1.9rem}
+.os p{color:var(--mute);font-size:.92rem}
+.os .btn{justify-content:space-between;width:100%}
+.os .links{display:grid;gap:10px;margin-top:auto}
+.yours{display:none;font:700 .7rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.os.mine .yours{display:block}
+@media (max-width:900px){.dl{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+summary{cursor:pointer;padding:18px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font:700 1.3rem/1 var(--body)}
+details[open] summary::after{content:"–"}
+details>div{padding:0 20px 20px;color:#b9c0c8;max-width:70ch}
+
+/* closer */
+.closer{text-align:left;padding-block:110px;background:radial-gradient(50% 80% at 85% 100%,rgba(216,180,80,.14),transparent 70%)}
+.closer-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:center}.closer-grid>*{min-width:0}
+.closer-box{width:100%;height:auto;border-radius:14px;-webkit-mask-image:radial-gradient(75% 80% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 80% at 50% 50%,#000 55%,transparent 100%)}
+@media (max-width:900px){.closer-grid{grid-template-columns:1fr}}
+.closer h2{font-size:clamp(3rem,8vw,6.4rem);line-height:.88}
+footer{border-top:1px solid var(--line);padding-block:36px 48px;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
+footer .powered{font:700 .8rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+footer a{color:var(--paper)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="FBI Live Studio, back to top"><span class="mark"><i></i></span>FBI <b>Live</b> Studio</a>
+    <nav aria-label="Sections">
+      <a href="#switch">Switcher</a>
+      <a href="#church">Church</a>
+      <a href="#stream">Streaming</a>
+      <a href="#tv">TV &amp; NDI</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="tc" aria-hidden="true" id="tc">00:00:00:00</span>
+    <a class="btn btn-gold" href="#download">Download free</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Film Beyond Imagination (FBI) presents</div>
+      <h1>Your whole broadcast.<br><span class="live">One free</span> studio.</h1>
+      <p class="lede">FBI Live Studio switches your cameras and NDI sources, plays your videos, puts Bible verses and song lyrics on screen, brings in remote guests, streams landscape and vertical to YouTube, Facebook, TikTok, Twitch and 15 more platforms at once, and runs a 24/7 TV channel. It runs on Windows, Mac and Linux, and it costs nothing.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#download">Download for your computer</a>
+        <a class="btn btn-line" href="#film">Watch the 82-second film</a>
+      </div>
+      <p class="cta-note">Version <span class="ver">2.4.0</span> · Windows, Mac and Linux · No account, no watermark, no subscription</p>
+    </div>
+    <figure class="packshot">
+      <img src="media/pack-suite.jpg" width="1920" height="1080" alt="FBI Live Studio on a studio monitor and a laptop, with John 3:16 live on the program and the FBI Live Studio box beside them.">
+    </figure>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>4K</b><span>program, record and stream</span></div>
+      <div class="stat" role="listitem"><b>19</b><span>streaming platforms at once</span></div>
+      <div class="stat" role="listitem"><b>10</b><span>overlay layers</span></div>
+      <div class="stat" role="listitem"><b>8</b><span>remote guests from a link</span></div>
+      <div class="stat" role="listitem"><b>4</b><span>output screens, one vertical</span></div>
+      <div class="stat" role="listitem"><b>20</b><span>Bibles built in, offline</span></div>
+      <div class="stat" role="listitem"><b>$0</b><span>no subscription, ever</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FILM ================= -->
+<section id="film">
+  <div class="wrap film">
+    <div class="sec-head" style="margin:0">
+      <span class="chan"><i>CH 00</i> The film</span>
+      <h2>See it in <span class="gold">82 seconds</span></h2>
+      <p class="lede">A quick tour of everything in the box: switching, titles, church presentation, streaming everywhere and remote guests. Every screen in it is the real app.</p>
+    </div>
+    <video controls preload="metadata" playsinline poster="media/pitch-poster.jpg">
+      <source src="media/pitch.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- ================= SWITCHER ================= -->
+<section id="switch">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 01</i> Vision mixer</span>
+      <h2>Switch like a <span class="gold">TV control room</span></h2>
+      <p class="lede">Green is what goes next, red is what's on air. Line up the next shot on Preview, then take it to Program with a cut or a transition, the way broadcast switchers have always worked.</p>
+    </div>
+    <div class="split">
+      <div class="monitor">
+        <img src="media/01-studio.jpg" width="1600" height="900" loading="lazy" alt="Preview and Program side by side: a worship concert on Program with the Worship Night name strap, a gold background on Preview, and the transition buttons between them.">
+        <div class="tally pv"><span>Preview</span><span>Preview · transitions · Program</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Preview and Program</h3><p>Click an input card to preview it, double-click to take it straight to air. Media cards count down the time left, in red for the last 10 seconds.</p></div>
+        <div class="feat"><h3>Transitions</h3><ul>
+          <li>Four transition buttons, set to Fade, Wipe, Dip and Zoom, each with its own duration</li>
+          <li>CUT, a T-bar for manual transitions, and FTB (fade to black)</li>
+          <li>Stinger transitions that play a video of your own and cut underneath it</li></ul></div>
+        <div class="feat"><h3>10 overlay layers</h3><p>Put name straps, logos, a scoreboard or a picture-in-picture camera on top of whatever is on air. Press <kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>0</kbd>, or click 1–10 on any card. Overlays can take themselves off after a set number of seconds.</p></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="feat"><h3>720p to 4K</h3><p>Run the program at 4K, 1440p, 1080p or 720p, at 25, 30, 50 or 60 frames per second. The app warns you if your computer's graphics are too weak for 4K.</p></div>
+      <div class="feat"><h3>Smooth 4K playback</h3><p>Drop in a 4K video on a 1080p show and FBI Live Studio quietly makes a lighter playback copy in the background, then swaps it in at the same moment. No stutter on air.</p></div>
+      <div class="feat"><h3>Multiview</h3><p>Open a multiview of every source, or a clean full-screen program feed, on a second screen or TV.</p></div>
+      <div class="feat"><h3>Safe area</h3><p>Show title-safe guides on the monitors so nothing important gets cut off on a TV.</p></div>
+      <div class="feat"><h3>Live readouts</h3><p>Clock, time on air, recording time, render rate, encoder speed and upload rate sit along the top, so you see trouble before your viewers do.</p></div>
+      <div class="feat"><h3>Uses your graphics card</h3><p>Encoding runs on Intel Quick Sync, NVIDIA NVENC, AMD AMF or Apple VideoToolbox automatically, which keeps the processor free for the show.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INPUTS ================= -->
+<section id="inputs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 02</i> Inputs</span>
+      <h2>Add <span class="gold">anything</span> to the show</h2>
+      <p class="lede">Plug in a USB-C switcher or an HDMI capture card and press Scan devices. Drag videos and pictures straight onto the inputs area.</p>
+    </div>
+    <div class="split flip">
+      <div class="monitor">
+        <img src="media/02-addinput.jpg" width="1600" height="900" loading="lazy" alt="The Add input menu listing cameras, screen capture, microphone, video, playlist, image, slideshow, colour, bars and tone, titles, layouts and live stream input.">
+        <div class="tally pv"><span>Add input</span><span>Every source type in one menu</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Sources</h3>
+          <div class="chips">
+            <span class="chip">Cameras</span><span class="chip">HDMI / USB capture cards</span><span class="chip">Screen or window</span><span class="chip">Microphones</span><span class="chip">Video files</span><span class="chip">Playlists</span><span class="chip">Pictures and logos</span><span class="chip">Slideshows</span><span class="chip">Colour</span><span class="chip">Bars and tone</span><span class="chip">Instant replay</span><span class="chip on">Live streams</span><span class="chip on">Remote guests</span><span class="chip on">NDI® sources</span>
+          </div></div>
+        <div class="feat"><h3>Layouts</h3><p>Picture-in-picture, side by side, split screen, quad (4-up) and a 3-up panel. Any input can carry layers of other inputs on top of it.</p></div>
+        <div class="feat"><h3>Shape every input</h3><ul>
+          <li>Chroma key for green or blue screen, done on the graphics card</li>
+          <li>Crop, position, colour adjustment and mirror</li>
+          <li>Loop, playlists and audio that follows video</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TITLES ================= -->
+<section id="titles">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 03</i> Graphics</span>
+      <h2>Broadcast titles, <span class="gold">ready to type into</span></h2>
+      <p class="lede">Animated FBI title designs that look like television from the first show, plus a full designer for your own.</p>
+    </div>
+    <div class="split">
+      <div class="monitor">
+        <img src="media/04-titles.jpg" width="1600" height="900" loading="lazy" alt="The Titles tab with animated FBI designs: lower thirds, breaking banner, scripture card, series bug, event title and social card.">
+        <div class="tally"><span>Titles</span><span>Animated FBI designs</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Built-in title inputs</h3>
+          <div class="chips">
+            <span class="chip">Name strap</span><span class="chip">Breaking news strap</span><span class="chip">News ticker</span><span class="chip">Scoreboard with match clock</span><span class="chip">Countdown timer</span><span class="chip">Time of day</span><span class="chip">Full-screen title card</span><span class="chip">Social handle</span><span class="chip">LIVE bug</span><span class="chip">Social comment card</span><span class="chip">Free text</span>
+          </div></div>
+        <div class="feat"><h3>FBI designs</h3><p>Lower thirds, breaking banner, scripture card, series bug, event title and social cards, all animated in and out.</p></div>
+        <div class="feat"><h3>Title Designer</h3><p>Text, boxes, circles and pictures. Drag and resize, add gradients, shadows and entrance animations, then mark fields as editable so the team only fills in names on the day.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHURCH ================= -->
+<section id="church">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 04</i> Church</span>
+      <h2>Built for the <span class="gold">Sunday service</span></h2>
+      <p class="lede">Scripture, lyrics and sermon slides live in the same app as the cameras, so one person can run the projector and the stream together.</p>
+    </div>
+    <div class="split flip">
+      <div class="monitor">
+        <img src="media/06-bible-live.jpg" width="1600" height="900" loading="lazy" alt="John 3:16 shown live on the program as a lower third, with the Bible tab open below it.">
+        <div class="tally"><span>Program</span><span>John 3:16, live in one keystroke</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>The Bible, instantly</h3><p>Type <kbd>jn 3:16</kbd>, <kbd>Ps 23</kbd> or <kbd>1 Cor 13:4-7</kbd> and press Enter, or search by words. Show two versions side by side.</p></div>
+        <div class="feat"><h3>20 Bibles built in, no internet needed</h3><p>KJV, BSB, WEB, NHEB, ASV, UKJV, BBE, Darby, YLT, Webster, ACV, Rotherham, Geneva 1599, Douay-Rheims and CPDV in English. Louis Segond 1910, Darby, Crampon, Martin and Synodale in French.</p></div>
+        <div class="feat"><h3>NKJV, NIV, ESV and 1,000+ more</h3><p>Add licensed versions with your church's own free key from API.Bible, YouVersion Platform or Crossway. Download them for offline use, or import a Bible your church is licensed for from Zefania XML, OSIS, JSON or CSV.</p></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="feat"><h3>Songs</h3><p>A lyrics library: type or paste songs with [Verse] and [Chorus] labels, import .txt or OpenLyrics files, search, and click through the slides.</p></div>
+      <div class="feat"><h3>Slides</h3><p>Import PowerPoint, PDF or pictures. Speaker notes show on the stage display, and presentation clickers work.</p></div>
+      <div class="feat"><h3>Presenter bar</h3><p>GO LIVE, Previous, Next and Clear. Send text as a lower third on the stream, full screen, or to the projector only.</p></div>
+      <div class="feat"><h3>Five looks</h3><p>FBI Gold, Classic, Clean shadow, Light and Royal blue, with your own text size, background picture or moving video background.</p></div>
+      <div class="feat"><h3>Stage display</h3><p>Shows the clock, a service timer, what's live, what's next, speaker notes and messages you send to the pulpit.</p></div>
+      <div class="feat"><h3>Three output screens</h3><p>Send Program, clean Program, Preview, Projector, Stage display, Multiview or any single input, full screen, to up to three displays.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<section id="audio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 05</i> Sound</span>
+      <h2>An audio mixer that <span class="gold">won't clip</span></h2>
+      <p class="lede">Every source gets a fader. A limiter on the master keeps the stream from distorting, even when the choir hits the high note.</p>
+    </div>
+    <div class="grid3" style="margin-top:0">
+      <div class="feat"><h3>Faders and meters</h3><p>A fader and level meter for every source, with Mute, Solo for headphones, Master, and Bus A and B sends.</p></div>
+      <div class="feat"><h3>Audio follows video</h3><p>Turn on AFV and a source's sound comes up when you take it to air and goes away when you cut off it.</p></div>
+      <div class="feat"><h3>Per-channel processing</h3><p>EQ, compressor, gain, pan and a lip-sync delay to line up sound with a camera that runs late.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STREAMING ================= -->
+<section id="stream">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 06</i> Output</span>
+      <h2>Stream <span class="gold">everywhere</span> at once</h2>
+      <p class="lede">Pick your platforms, paste each stream key, press STREAM. The studio encodes the program once and copies it to each destination, so one platform failing never takes down the others.</p>
+    </div>
+    <div class="platforms" role="list">
+      <div class="plat" role="listitem"><i class="dot"></i><b>FBI Live</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>YouTube</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Facebook</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>YouTube Shorts</b><span>Vertical</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Facebook Reels</b><span>Vertical</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Instagram</b><span>Vertical</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>TikTok</b><span>Vertical</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Twitch</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Kick</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>X (Twitter)</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>LinkedIn</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Rumble</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Vimeo</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Trovo</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>DLive</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Dailymotion</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Restream.io</b><span>Server built in</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>Any RTMP server</b><span>Custom</span></div>
+      <div class="plat" role="listitem"><i class="dot"></i><b>SRT</b><span>Low latency</span></div>
+      <div class="plat" role="listitem"><i class="dot" style="background:var(--gold)"></i><b>Discord</b><span>Screen share guide</span></div>
+    </div>
+    <div class="split" style="margin-top:56px">
+      <div class="monitor">
+        <img src="media/03-stream.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab with YouTube, Facebook, TikTok, Twitch and Instagram destinations, each with its own Start button, plus stream size and bitrate settings.">
+        <div class="tally"><span>Stream</span><span>Five platforms, one button</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Each platform on its own</h3><p>Every destination has its own Start and Stop and reconnects by itself if the internet drops.</p></div>
+        <div class="feat"><h3>Choose the stream size</h3><p>Stream and record at the program size, or pick 720p, 1080p, 1440p or 4K. Run a 4K show and still send 1080p to platforms that want it. Bitrates go up to 35 Mbps.</p></div>
+        <div class="feat"><h3>Record while you stream</h3><ul>
+          <li>Saves the program as MP4 in Videos → FBI Live Studio</li>
+          <li>ISO recording: every camera to its own file for editing later</li>
+          <li>Optional: start recording automatically when you press STREAM</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VERTICAL ================= -->
+<section id="vertical">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Vertical 9:16</span>
+      <h2>Landscape and <span class="gold">vertical</span>, at the same time</h2>
+      <p class="lede">Phones watch tall. FBI Live Studio makes a 9:16 version of your show as you go and sends it to Reels, Shorts, TikTok and Stories while your landscape stream goes to YouTube and Facebook.</p>
+    </div>
+    <div class="grid3" style="margin-top:0">
+      <div class="feat"><h3>Smart vertical crop</h3><p>The program is cropped to 9:16 and you slide the crop left or right, or give the vertical picture its own camera.</p></div>
+      <div class="feat"><h3>Graphics laid out again</h3><p>Name straps, verses and lyrics are redrawn for the tall frame and kept above the app buttons at the bottom, so nothing gets cut off.</p></div>
+      <div class="feat"><h3>A fourth output screen</h3><p>Output 4 shows the vertical picture full screen on a portrait TV, LED wall or lobby display.</p></div>
+      <div class="feat"><h3>Vertical streams</h3><p>Set any destination to vertical. TikTok and Instagram start that way, with ready presets for YouTube Shorts and Facebook Reels.</p></div>
+      <div class="feat"><h3>Both at once</h3><p>The landscape and vertical streams run side by side, each with its own Start, Stop and automatic reconnect.</p></div>
+      <div class="feat"><h3>720p or 1080p</h3><p>Pick 1080 × 1920 for the sharpest picture or 720 × 1280 for lighter laptops.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BROADCAST / TV ================= -->
+<section id="tv">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Broadcast</span>
+      <h2>Built for <span class="gold">TV stations</span> too</h2>
+      <p class="lede">Feed a TV station, run your own internet TV channel, connect to the rest of the studio over NDI®, and leave the channel running day and night.</p>
+    </div>
+    <div class="grid3" style="margin-top:0">
+      <div class="feat"><h3>NDI® in</h3><p>Every NDI source on your network shows up in Add input: PTZ and NDI cameras, vMix, OBS, TriCaster, phones and other computers, with picture and sound.</p></div>
+      <div class="feat"><h3>NDI® out</h3><p>Send the program, or the vertical picture, to the network as an NDI source for NDI monitors, converters, recorders and other studios.</p></div>
+      <div class="feat"><h3>SDI out</h3><p>Out of a Blackmagic DeckLink or UltraStudio card in broadcast formats from 720p50 to 1080p60, including 1080i50 and 1080i59.94.</p></div>
+      <div class="feat"><h3>TV &amp; IPTV feeds</h3><p>Broadcast MPEG-TS over UDP multicast, RTP or SRT with your channel name, provider, service ID and constant bitrate, for transmitters, cable, satellite uplinks and IPTV headends.</p></div>
+      <div class="feat"><h3>Internet TV channel</h3><p>An HLS channel (.m3u8) for smart-TV apps, Roku, Fire TV, Android TV, OTT platforms and websites. Serve it in the building or upload it to your server or CDN.</p></div>
+      <div class="feat"><h3>24/7 playout</h3><p>A schedule runs the channel by itself: programmes in order, timed shows on the clock and a filler in between, so the screen never goes black. Take over by hand at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUESTS ================= -->
+<section id="guests">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 07</i> Remote</span>
+      <h2>Bring the <span class="gold">world</span> into your show</h2>
+      <p class="lede">Guests on their phones, comments from three platforms and live feeds from other churches and studios all arrive as inputs you can switch to.</p>
+    </div>
+    <div class="split flip">
+      <div class="monitor">
+        <img src="media/08-call.jpg" width="1600" height="900" loading="lazy" alt="The Call tab with an invite link and guest slots, each guest becoming an input.">
+        <div class="tally"><span>FBI Call</span><span>Guests join from a link</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>FBI Call: 8 remote guests</h3><p>Send a link. Guests join from any phone or laptop browser with no app to install. Each one becomes an input with its own audio channel, sees the program, hears everyone but themselves (mix-minus) and gets a red tally light when they're on air.</p></div>
+        <div class="feat"><h3>FBI Social: live comments</h3><p>Pull in comments from YouTube, Facebook and Twitch, or paste WhatsApp messages and prayer requests. Queue them and put them on air as an animated card.</p></div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:56px">
+      <div class="monitor">
+        <img src="media/09-social.jpg" width="1600" height="900" loading="lazy" alt="The Social tab with a queue of viewer comments and one on air as an animated card.">
+        <div class="tally"><span>FBI Social</span><span>Comments on air</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat"><h3>Live stream input</h3><p>Paste a YouTube, Facebook or Twitch live link, or any RTMP, RTSP, SRT or HLS address, and it becomes an input. Put your graphics on top and restream it.</p></div>
+        <div class="feat"><h3>Others can stream into you</h3><ul>
+          <li>RTMP or SRT listener: another church, OBS, vMix or a phone app pushes straight into the studio</li>
+          <li>SRT caller: dial out to a remote SRT server, with latency, stream ID and an encrypted passphrase</li></ul></div>
+        <div class="feat"><h3>Instant replay</h3><p>Play the last 5, 8 or 15 seconds at 100, 50 or 25% speed, then cut back automatically. Multi-camera replay records up to 4 angles at once. Save highlights for later.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 08</i> Tour</span>
+      <h2>Every screen is <span class="gold">the real thing</span></h2>
+    </div>
+    <div class="shots">
+      <figure><img src="media/01-studio.jpg" width="1600" height="900" loading="lazy" alt="The main studio window."><figcaption>The studio: Preview, Program, inputs, overlays and mixer</figcaption></figure>
+      <figure><img src="media/02-addinput.jpg" width="1600" height="900" loading="lazy" alt="The Add input menu."><figcaption>Add input: every source type</figcaption></figure>
+      <figure><img src="media/03-stream.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab."><figcaption>Stream to several platforms at once</figcaption></figure>
+      <figure><img src="media/04-titles.jpg" width="1600" height="900" loading="lazy" alt="The Titles tab."><figcaption>Animated FBI title designs</figcaption></figure>
+      <figure><img src="media/05-bible.jpg" width="1600" height="900" loading="lazy" alt="The Bible tab."><figcaption>The Bible tab with 20 built-in versions</figcaption></figure>
+      <figure><img src="media/06-bible-live.jpg" width="1600" height="900" loading="lazy" alt="A verse on air."><figcaption>John 3:16 on air</figcaption></figure>
+      <figure><img src="media/08-call.jpg" width="1600" height="900" loading="lazy" alt="The Call tab."><figcaption>FBI Call: remote guests</figcaption></figure>
+      <figure><img src="media/09-social.jpg" width="1600" height="900" loading="lazy" alt="The Social tab."><figcaption>FBI Social: live comments</figcaption></figure>
+      <figure><img src="media/07-about.jpg" width="1600" height="900" loading="lazy" alt="The About window."><figcaption>About: powered by Film Beyond Imagination (FBI)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 09</i> Workflow</span>
+      <h2>Fast hands, <span class="gold">saved shows</span></h2>
+      <p class="lede">Save a whole show (titles, layouts, mixer settings) and open it next week. The studio restores your last session by itself and tells you when a new version is out.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="keys">
+        <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Put an input on Preview</td></tr>
+          <tr><td><kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>9</kbd></td><td>Cut that input straight to Program</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Cut</td></tr>
+          <tr><td><kbd>Enter</kbd> · <kbd>F5</kbd>–<kbd>F8</kbd></td><td>Transitions 1–4</td></tr>
+          <tr><td><kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>0</kbd></td><td>Overlays 1–10 on and off</td></tr>
+          <tr><td><kbd>→</kbd> <kbd>PgDn</kbd> · <kbd>←</kbd> <kbd>PgUp</kbd></td><td>Next or previous verse, lyric or slide (clickers work too)</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Clear the text or slide</td></tr>
+          <tr><td><kbd>B</kbd></td><td>Fade to black</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Replay the last 8 seconds</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save the show</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 10</i> Download</span>
+      <h2>Runs on the computer <span class="gold">you already have</span></h2>
+      <p class="lede">Version <span class="ver">2.4.0</span>. Free to download and free to use in church, at events or in your business. Pick your system and the installer starts downloading.</p>
+    </div>
+    <img class="dl-shot" src="media/pack-laptop.jpg" width="1920" height="1080" loading="lazy" alt="FBI Live Studio running on a laptop.">
+    <div class="dl">
+      <div class="os" data-os="win">
+        <span class="yours">Your computer</span>
+        <h3>Windows</h3>
+        <p>Windows 10 and 11, 64-bit. If SmartScreen warns about an unknown app, click More info, then Run anyway.</p>
+        <div class="links">
+          <a class="btn btn-gold" data-asset="Setup-*-x64.exe" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-Setup-2.4.0-x64.exe">Download for Windows <small>.exe</small></a>
+        </div>
+      </div>
+      <div class="os" data-os="mac">
+        <span class="yours">Your computer</span>
+        <h3>Mac</h3>
+        <p>macOS 12 Monterey or newer. The first time, right-click the app and choose Open. Not sure which chip? Apple menu → About This Mac.</p>
+        <div class="links">
+          <a class="btn btn-gold" data-asset="-arm64.dmg" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-arm64.dmg">Apple chip (M1–M4) <small>.dmg</small></a>
+          <a class="btn btn-line" data-asset="-x64.dmg" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-x64.dmg">Intel Mac <small>.dmg</small></a>
+        </div>
+      </div>
+      <div class="os" data-os="linux">
+        <span class="yours">Your computer</span>
+        <h3>Linux</h3>
+        <p>AppImage runs anywhere (make it executable, then open it). The .deb suits Ubuntu, Debian and Mint. Also built for ARM64.</p>
+        <div class="links">
+          <a class="btn btn-gold" data-asset="-x86_64.AppImage" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-x86_64.AppImage">AppImage <small>x64</small></a>
+          <a class="btn btn-line" data-asset="-amd64.deb" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-amd64.deb">.deb <small>x64</small></a>
+          <a class="btn btn-line" data-asset="-arm64.AppImage" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-arm64.AppImage">AppImage <small>ARM64</small></a>
+          <a class="btn btn-line" data-asset="-arm64.deb" href="https://github.com/ffbios/fbi-live-studio/releases/download/v2.4.0/FBI-Live-Studio-2.4.0-arm64.deb">.deb <small>ARM64</small></a>
+        </div>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:28px">
+      <table>
+        <thead><tr><th>For a smooth show</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td>Upload speed</td><td>Each platform needs about the video bitrate plus audio (4.5 Mbps ≈ 4.7 Mbps per platform). Keep the total under half your internet upload speed.</td></tr>
+          <tr><td>4K shows</td><td>A 4K program needs a graphics card (NVIDIA, AMD or Intel Arc) or an Apple chip, and at least 8 GB of memory. On basic laptop graphics, keep the program at 1080p. 4K video files still play smoothly there.</td></tr>
+          <tr><td>Speed reading</td><td>If Speed drops below 1.00×, the computer can't keep up: close other apps, switch to 720p or lower the bitrate.</td></tr>
+          <tr><td>"In use by another app"</td><td>Close OBS, Zoom, Teams or the Camera app. Only one program can use a capture device at a time.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 11</i> Questions</span>
+      <h2>Good <span class="gold">questions</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is it really free?</summary><div>Yes. There's no trial, no watermark, no account and no paid tier. Use it at church, at events or in your business.</div></details>
+      <details><summary>Do I need the internet to use it?</summary><div>Only to stream, and for online Bible versions and live comments. Switching, recording, titles, the 20 built-in Bibles, songs, slides and the projector all work offline.</div></details>
+      <details><summary>Which cameras and capture cards work?</summary><div>Anything your computer sees as a camera: webcams, USB-C switchers and HDMI or SDI capture cards. Press Scan devices after plugging one in. NDI® cameras and sources on your network appear under Add input → NDI® source, with nothing extra to install.</div></details>
+      <details><summary>Can it feed our TV station or run a 24/7 channel?</summary><div>Yes. The TV tab sends a broadcast feed over UDP, RTP or SRT with your channel name and service ID, runs an internet TV (HLS) channel, outputs SDI through a Blackmagic card, and has a 24/7 playout schedule that keeps the channel on air with programmes, timed shows and filler.</div></details>
+      <details><summary>Can I stream vertical for TikTok and Reels?</summary><div>Yes, at the same time as your landscape stream. Set a destination's picture to Vertical 9:16; titles, verses and lyrics are laid out again for the tall frame.</div></details>
+      <details><summary>Can I stream to YouTube and Facebook at the same time?</summary><div>Yes, and to TikTok, Twitch, Instagram and the rest of the platforms too. Each destination starts, stops and reconnects on its own. Your upload speed decides how many you can run together.</div></details>
+      <details><summary>Can I use NKJV or NIV?</summary><div>Yes. Get your church's own free key from API.Bible (NKJV, NIV, NLT and more), YouVersion Platform or Crossway (ESV), then download the version for offline use. Or import a Bible your church is licensed for.</div></details>
+      <details><summary>Will it run on my old computer?</summary><div>It runs on 64-bit Windows 10 and 11, Macs on macOS 12 or newer with Apple or Intel chips, and 64-bit Linux on Intel, AMD or ARM. For a 1080p show, a laptop from the last few years with 8 GB of memory is enough.</div></details>
+      <details><summary>Windows or my Mac warns me when I open it. Is it safe?</summary><div>Yes. The installers aren't code-signed yet, so the system doesn't recognise the publisher the first time. On Windows click More info → Run anyway; on Mac right-click the app → Open. Only download FBI Live Studio from this website.</div></details>
+      <details><summary>Where do my recordings go?</summary><div>Into Videos → FBI Live Studio, as MP4 files. Replay highlights are saved there too.</div></details>
+    </div>
+  </div>
+</section>
+
+<div class="closer">
+  <div class="wrap closer-grid">
+   <div>
+    <span class="chan"><i>ON AIR</i> Your turn</span>
+    <h2 style="margin-top:18px">Go live this <span class="gold">Sunday</span>.</h2>
+    <p class="lede" style="margin-top:18px">Download FBI Live Studio, plug in a camera and press STREAM.</p>
+    <div class="cta"><a class="btn btn-gold" href="#download">Download free</a><a class="btn btn-line" href="#film">Watch the film</a></div>
+   </div>
+   <img class="closer-box" src="media/pack-box.jpg" width="1920" height="1080" loading="lazy" alt="The FBI Live Studio box in a dark studio.">
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><span class="mark"><i></i></span>FBI <b>Live</b> Studio</a>
+      <p style="margin-top:10px">© 2026 Film Beyond Imagination (FBI). All rights reserved. NDI® is a registered trademark of Vizrt NDI AB.</p>
+    </div>
+    <div style="display:grid;gap:6px;justify-items:start">
+      <span class="powered">Powered by Film Beyond Imagination (FBI)</span>
+      <span><a href="https://live.fbigh.com">live.fbigh.com</a> · <a href="#download">Download</a> · <a href="#faq">Questions</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Studio-style timecode in the top bar (HH:MM:SS:FF at 30 fps).
+(function () {
+  var el = document.getElementById('tc'); if (!el) return;
+  var p = function (n) { return String(n).padStart(2, '0'); };
+  function tick() { var d = new Date(); el.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + ':' + p(Math.floor(d.getMilliseconds() / 33.34)); }
+  tick(); setInterval(tick, 100);
+})();
+// Highlight the visitor's own system.
+(function () {
+  var ua = navigator.userAgent, os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : '';
+  var card = os && document.querySelector('.os[data-os="' + os + '"]'); if (card) card.classList.add('mine');
+})();
+// Point the download buttons at the newest release when GitHub can be reached; otherwise the 2.4.0 links stay.
+(function () {
+  if (!window.fetch) return;
+  fetch('https://api.github.com/repos/ffbios/fbi-live-studio/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    if (!rel || !rel.assets) return;
+    var v = String(rel.tag_name || '').replace(/^v/, '');
+    if (v) document.querySelectorAll('.ver').forEach(function (s) { s.textContent = v; });
+    document.querySelectorAll('[data-asset]').forEach(function (a) {
+      var parts = a.getAttribute('data-asset').split('*');
+      var hit = rel.assets.find(function (x) { return parts.every(function (p) { return x.name.indexOf(p) >= 0; }) && x.name.endsWith(parts[parts.length - 1]); });
+      if (hit) a.href = hit.browser_download_url;
+    });
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
