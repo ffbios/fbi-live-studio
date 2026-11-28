@@ -162,6 +162,9 @@ td code{font:500 .82rem var(--mono);color:var(--gold-hi);overflow-wrap:anywhere}
 .keys td:first-child{white-space:nowrap}
 
 /* download */
+.feature-shot{width:100%;height:auto;margin:-12px 0 28px;-webkit-mask-image:radial-gradient(85% 80% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(85% 80% at 50% 45%,#000 60%,transparent 100%)}
+.shots figure.tall img{aspect-ratio:16/9;object-fit:contain;background:#000}
+.newb{display:inline-block;font:700 .68rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:3px;padding:.1em .45em;margin-right:6px;vertical-align:1px}
 .dl-shot{width:100%;height:auto;margin:-20px 0 8px;-webkit-mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%)}
 .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .os{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -223,7 +226,7 @@ footer a{color:var(--paper)}
       <p class="lede">FBI Live Studio switches your cameras and NDI sources, plays your videos, puts Bible verses and song lyrics on screen, brings in remote guests, streams landscape and vertical to YouTube, Facebook, TikTok, Twitch and 15 more platforms at once, and runs a 24/7 TV channel. It runs on Windows, Mac and Linux, and it costs nothing.</p>
       <div class="cta">
         <a class="btn btn-gold" href="#download">Download for your computer</a>
-        <a class="btn btn-line" href="#film">Watch the 82-second film</a>
+        <a class="btn btn-line" href="#film">Watch the 2-minute film</a>
       </div>
       <p class="cta-note">Version <span class="ver">2.4.0</span> · Windows, Mac and Linux · No account, no watermark, no subscription</p>
     </div>
@@ -247,8 +250,8 @@ footer a{color:var(--paper)}
   <div class="wrap film">
     <div class="sec-head" style="margin:0">
       <span class="chan"><i>CH 00</i> The film</span>
-      <h2>See it in <span class="gold">82 seconds</span></h2>
-      <p class="lede">A quick tour of everything in the box: switching, titles, church presentation, streaming everywhere and remote guests. Every screen in it is the real app.</p>
+      <h2>See it in <span class="gold">under 2 minutes</span></h2>
+      <p class="lede">A quick tour of everything in the box, including what's new in 2.4: vertical 9:16, NDI® and TV playout. Every screen in it is the real app.</p>
     </div>
     <video controls preload="metadata" playsinline poster="media/pitch-poster.jpg">
       <source src="media/pitch.mp4" type="video/mp4">
@@ -443,6 +446,7 @@ footer a{color:var(--paper)}
       <h2>Landscape and <span class="gold">vertical</span>, at the same time</h2>
       <p class="lede">Phones watch tall. FBI Live Studio makes a 9:16 version of your show as you go and sends it to Reels, Shorts, TikTok and Stories while your landscape stream goes to YouTube and Facebook.</p>
     </div>
+    <img class="feature-shot" src="media/pack-vertical.jpg" width="1920" height="1080" loading="lazy" alt="FBI Live Studio on a laptop streaming the landscape program while a phone shows the same show in vertical 9:16, with John 3:16 laid out for the tall screen.">
     <div class="grid3" style="margin-top:0">
       <div class="feat"><h3>Smart vertical crop</h3><p>The program is cropped to 9:16 and you slide the crop left or right, or give the vertical picture its own camera.</p></div>
       <div class="feat"><h3>Graphics laid out again</h3><p>Name straps, verses and lyrics are redrawn for the tall frame and kept above the app buttons at the bottom, so nothing gets cut off.</p></div>
@@ -462,6 +466,7 @@ footer a{color:var(--paper)}
       <h2>Built for <span class="gold">TV stations</span> too</h2>
       <p class="lede">Feed a TV station, run your own internet TV channel, connect to the rest of the studio over NDI®, and leave the channel running day and night.</p>
     </div>
+    <img class="feature-shot" src="media/pack-tv.jpg" width="1920" height="1080" loading="lazy" alt="The TV tab running a 24/7 playout schedule on a laptop, with the channel on air on a TV labelled FBI TV One, and labels for NDI, SDI, IPTV and internet TV.">
     <div class="grid3" style="margin-top:0">
       <div class="feat"><h3>NDI® in</h3><p>Every NDI source on your network shows up in Add input: PTZ and NDI cameras, vMix, OBS, TriCaster, phones and other computers, with picture and sound.</p></div>
       <div class="feat"><h3>NDI® out</h3><p>Send the program, or the vertical picture, to the network as an NDI source for NDI monitors, converters, recorders and other studios.</p></div>
@@ -515,15 +520,18 @@ footer a{color:var(--paper)}
       <h2>Every screen is <span class="gold">the real thing</span></h2>
     </div>
     <div class="shots">
+      <figure><img src="media/11-tv.jpg" width="1600" height="900" loading="lazy" alt="The TV tab with the 24/7 playout schedule on air."><figcaption><span class="newb">New</span>TV tab: 24/7 playout on air</figcaption></figure>
+      <figure class="tall"><img src="media/15-vertical.jpg" width="540" height="960" loading="lazy" alt="The vertical 9:16 picture with John 3:16 redrawn for a phone screen."><figcaption><span class="newb">New</span>The vertical 9:16 picture</figcaption></figure>
+      <figure><img src="media/13-ndi-menu.jpg" width="1600" height="900" loading="lazy" alt="Add input listing an NDI source found on the network."><figcaption><span class="newb">New</span>NDI® sources found on the network</figcaption></figure>
+      <figure><img src="media/14-stream-vertical.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab with TikTok and YouTube Shorts set to Vertical 9:16."><figcaption><span class="newb">New</span>Vertical streams for TikTok and Shorts</figcaption></figure>
+      <figure><img src="media/10-studio24.jpg" width="1600" height="900" loading="lazy" alt="The Screens tab with the vertical 9:16 settings and a live preview."><figcaption><span class="newb">New</span>Fourth output and vertical settings</figcaption></figure>
       <figure><img src="media/01-studio.jpg" width="1600" height="900" loading="lazy" alt="The main studio window."><figcaption>The studio: Preview, Program, inputs, overlays and mixer</figcaption></figure>
-      <figure><img src="media/02-addinput.jpg" width="1600" height="900" loading="lazy" alt="The Add input menu."><figcaption>Add input: every source type</figcaption></figure>
       <figure><img src="media/03-stream.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab."><figcaption>Stream to several platforms at once</figcaption></figure>
       <figure><img src="media/04-titles.jpg" width="1600" height="900" loading="lazy" alt="The Titles tab."><figcaption>Animated FBI title designs</figcaption></figure>
       <figure><img src="media/05-bible.jpg" width="1600" height="900" loading="lazy" alt="The Bible tab."><figcaption>The Bible tab with 20 built-in versions</figcaption></figure>
       <figure><img src="media/06-bible-live.jpg" width="1600" height="900" loading="lazy" alt="A verse on air."><figcaption>John 3:16 on air</figcaption></figure>
       <figure><img src="media/08-call.jpg" width="1600" height="900" loading="lazy" alt="The Call tab."><figcaption>FBI Call: remote guests</figcaption></figure>
       <figure><img src="media/09-social.jpg" width="1600" height="900" loading="lazy" alt="The Social tab."><figcaption>FBI Social: live comments</figcaption></figure>
-      <figure><img src="media/07-about.jpg" width="1600" height="900" loading="lazy" alt="The About window."><figcaption>About: powered by Film Beyond Imagination (FBI)</figcaption></figure>
     </div>
   </div>
 </section>
