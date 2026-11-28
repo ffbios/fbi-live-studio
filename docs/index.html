@@ -165,6 +165,9 @@ td code{font:500 .82rem var(--mono);color:var(--gold-hi);overflow-wrap:anywhere}
 .feature-shot{width:100%;height:auto;margin:-12px 0 28px;-webkit-mask-image:radial-gradient(85% 80% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(85% 80% at 50% 45%,#000 60%,transparent 100%)}
 .shots figure.tall img{aspect-ratio:16/9;object-fit:contain;background:#000}
 .newb{display:inline-block;font:700 .68rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:3px;padding:.1em .45em;margin-right:6px;vertical-align:1px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo figure{margin:0}.duo img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.duo figcaption{margin-top:8px;color:var(--mute);font-size:.9rem}
+.barshot{width:min(100%,780px);display:block;height:auto;margin:18px 0 0;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 .dl-shot{width:100%;height:auto;margin:-20px 0 8px;-webkit-mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(80% 75% at 50% 45%,#000 55%,transparent 100%)}
 .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .os{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -208,6 +211,7 @@ footer a{color:var(--paper)}
       <a href="#church">Church</a>
       <a href="#stream">Streaming</a>
       <a href="#tv">TV &amp; NDI</a>
+      <a href="#controls">Pro controls</a>
       <a href="#faq">FAQ</a>
     </nav>
     <span class="tc" aria-hidden="true" id="tc">00:00:00:00</span>
@@ -478,6 +482,30 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
+<!-- ================= PRO CONTROLS ================= -->
+<section id="controls">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Pro controls</span>
+      <h2>Everything a <span class="gold">broadcast operator</span> expects</h2>
+      <p class="lede">A visual Add Input window, a control bar for the whole show, a proper Settings window, and every PAL and NTSC format, progressive or interlaced.</p>
+    </div>
+    <div class="duo">
+      <figure><img src="media/25-add-input.jpg" width="1100" height="680" loading="lazy" alt="The Add input window with source types on the left and NDI sources with live preview pictures and receive options on the right."><figcaption>Add Input: every source type in one window, NDI® with live previews</figcaption></figure>
+      <figure><img src="media/26-settings.jpg" width="1100" height="680" loading="lazy" alt="The Settings window on the Performance page, showing the graphics card in use, the encoder and performance options."><figcaption>Settings: performance tuned to your computer</figcaption></figure>
+    </div>
+    <img class="barshot" src="media/27-bar.jpg" width="1560" height="80" loading="lazy" alt="The control bar: Add input, Record, External, Stream, MultiCorder, Playlist and Overlay, each with a settings gear.">
+    <div class="grid3">
+      <div class="feat"><h3>Add Input window</h3><p>Video, playlist, cameras, NDI®, screen, stream/SRT, replay, stinger, images, photos, PowerPoint, colour, bars, audio, titles, layouts and FBI Call, with the input number to add at.</p></div>
+      <div class="feat"><h3>NDI® receive options</h3><p>Low bandwidth, low latency, audio only, a bigger buffer for busy networks, and PsF / interlaced handling for 1080i cameras.</p></div>
+      <div class="feat"><h3>Control bar</h3><p>Record, External outputs, Stream, MultiCorder (every input to its own file), Playlist and Overlays, each with its settings one click away, plus snapshot and lock.</p></div>
+      <div class="feat"><h3>Live status</h3><p>Format, frames per second, render time and CPU use, for the app and the whole computer, always on screen.</p></div>
+      <div class="feat"><h3>Performance settings</h3><p>Graphics card in use, low latency capture, high input performance mode, keep the computer awake while live, and CPU / graphics alerts.</p></div>
+      <div class="feat"><h3>PAL &amp; NTSC, p &amp; i</h3><p>1080i50, 1080i59.94, 576i PAL SD, 480i NTSC SD, plus 4K, 1440p, 1080p and 720p at 23.976 up to 60 frames.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= GUESTS ================= -->
 <section id="guests">
   <div class="wrap">
@@ -629,6 +657,7 @@ footer a{color:var(--paper)}
       <details><summary>Do I need the internet to use it?</summary><div>Only to stream, and for online Bible versions and live comments. Switching, recording, titles, the 20 built-in Bibles, songs, slides and the projector all work offline.</div></details>
       <details><summary>Which cameras and capture cards work?</summary><div>Anything your computer sees as a camera: webcams, USB-C switchers and HDMI or SDI capture cards. Press Scan devices after plugging one in. NDI® cameras and sources on your network appear under Add input → NDI® source, with nothing extra to install.</div></details>
       <details><summary>Can it feed our TV station or run a 24/7 channel?</summary><div>Yes. The TV tab sends a broadcast feed over UDP, RTP or SRT with your channel name and service ID, runs an internet TV (HLS) channel, outputs SDI through a Blackmagic card, and has a 24/7 playout schedule that keeps the channel on air with programmes, timed shows and filler.</div></details>
+      <details><summary>Does it support PAL, NTSC and interlaced (1080i)?</summary><div>Yes. Pick your format in Settings → Display: PAL (1080i50, 1080p25/50, 576i SD) or NTSC (1080i59.94, 1080p29.97/59.94, 480i SD), plus 4K, 1440p and 720p. Interlaced formats are for TV stations, SDI and broadcast switchers; choose a progressive (p) format for web streaming.</div></details>
       <details><summary>Can I stream vertical for TikTok and Reels?</summary><div>Yes, at the same time as your landscape stream. Set a destination's picture to Vertical 9:16; titles, verses and lyrics are laid out again for the tall frame.</div></details>
       <details><summary>Can I stream to YouTube and Facebook at the same time?</summary><div>Yes, and to TikTok, Twitch, Instagram and the rest of the platforms too. Each destination starts, stops and reconnects on its own. Your upload speed decides how many you can run together.</div></details>
       <details><summary>Can I use NKJV or NIV?</summary><div>Yes. Get your church's own free key from API.Bible (NKJV, NIV, NLT and more), YouVersion Platform or Crossway (ESV), then download the version for offline use. Or import a Bible your church is licensed for.</div></details>
