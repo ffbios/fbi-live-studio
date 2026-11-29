@@ -82,6 +82,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero h1 .live{color:var(--gold)}
 .hero .lede{margin-top:22px;font-size:1.25rem;color:#c3c9d0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.nav-pro{color:var(--gold)!important;font-weight:800}
+.licence-note{margin-top:28px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:20px 24px;background:var(--panel);max-width:820px}
+.licence-note h3{font-size:1.2rem;color:var(--paper);margin-bottom:6px}
+.licence-note p{color:#b9c0c8;margin:0}
+#pro-iphone .split.flip{grid-template-columns:1fr 1fr}
 .cta-note{margin-top:14px;color:var(--mute);font-size:.9rem}
 .packshot{margin:0 calc(-1 * max(20px,env(safe-area-inset-left,0px)));position:relative}
 .packshot img{width:100%;height:auto;-webkit-mask-image:radial-gradient(120% 95% at 50% 45%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 95% at 50% 45%,#000 62%,transparent 100%)}
@@ -250,6 +255,8 @@ footer a{color:var(--paper)}
     <a class="brand" href="#top" aria-label="FBI Live Studio, back to top"><span class="mark"><i></i></span>FBI <b>Live</b> Studio</a>
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="sitenav">Menu</button>
     <nav aria-label="Pages" id="sitenav">
+      <a href="#pro" class="nav-pro">Pro</a>
+      <a href="#free">Free studio</a>
       <a href="#switch">Switcher</a>
       <a href="#church">Church</a>
       <a href="#stream">Streaming</a>
@@ -260,15 +267,171 @@ footer a{color:var(--paper)}
       <a href="#faq">FAQ</a>
     </nav>
     <span class="tc" aria-hidden="true" id="tc">00:00:00:00</span>
-    <a class="btn btn-gold" href="#download">Download free</a>
+    <a class="btn btn-gold" href="#pro-download">Get Pro</a>
   </div>
 </header>
 
 <main id="top">
 
-<div class="page" data-page="home" data-title="Home">
+<div class="page" data-page="pro" data-title="FBI Live Studio Pro">
+<!-- ================= PRO HERO ================= -->
+<div class="hero" id="pro">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Film Beyond Imagination (FBI) presents</div>
+      <h1>FBI Live Studio <span class="live">Pro</span></h1>
+      <p class="lede">Everything in FBI Live Studio, plus the phones in your pocket as wireless pro cameras. Tally on the phone, ISO, shutter, white balance and focus from the desk, 4K and HEVC, and a master recording on every phone. Fix a typo in a PowerPoint while it is on air.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#pro-download">Download Pro</a>
+        <a class="btn btn-line" href="#pro-phone">Get the phone app</a>
+        <a class="btn btn-line" href="#free">Free version</a>
+      </div>
+      <p class="cta-note">Version 1.0 for Windows, Mac and Linux · FBI Cam for Android and iPhone · Needs a licence key</p>
+    </div>
+    <figure class="packshot">
+      <img src="media/pro-hero.jpg" width="1920" height="1043" alt="FBI Live Studio Pro on a studio monitor with an iPhone and an Android phone as cameras; the iPhone shows ON AIR.">
+    </figure>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>4K</b><span>from a phone, H.264 or HEVC</span></div>
+      <div class="stat" role="listitem"><b>0.5–3×</b><span>every lens on the phone</span></div>
+      <div class="stat" role="listitem"><b>ISO</b><span>shutter, WB, focus from the desk</span></div>
+      <div class="stat" role="listitem"><b>REC</b><span>master file on every phone</span></div>
+      <div class="stat" role="listitem"><b>Tally</b><span>red on air, green preview</span></div>
+      <div class="stat" role="listitem"><b>Live</b><span>PowerPoint and PDF editing</span></div>
+      <div class="stat" role="listitem"><b>+ all</b><span>of the free studio</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FBI CAM ================= -->
+<section id="pro-cam">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>PRO 01</i> FBI Cam</span>
+      <h2>Your phone is a <span class="gold">pro camera</span></h2>
+      <p class="lede">Install FBI Cam, type the 6-digit code from the studio, and the phone becomes a camera input. Join the same Wi-Fi, or plug it into the computer with a USB cable for no Wi-Fi at all.</p>
+    </div>
+    <div class="split">
+      <div class="monitor"><img src="media/pro-desk.jpg" width="1920" height="1052" loading="lazy" alt="The Pro studio with an iPhone on Program and its camera controls in the inspector."><div class="tally"><span>Program</span><span>iPhone 16 Pro</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Run the phone from the desk</h3><p>ISO, shutter, white balance, focus, lens, zoom and torch, with live readouts. 720p, 1080p, 2K or 4K at 24 to 60 fps, H.264 or HEVC, and the bitrate you choose.</p></div>
+        <div class="feat"><h3>Tally on the phone</h3><p>A red frame and ON AIR when the phone is on Program, green on Preview. The camera operator always knows.</p></div>
+        <div class="feat"><h3>A master file on every phone</h3><p>Press REC on the phone, or in the studio, and each phone records its own full-quality file. A weak Wi-Fi never touches the recording.</p></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="feat"><h3>Every lens</h3><p>Ultra wide, main and tele (0.5×, 1×, 3× and more) where the phone has them, plus the front camera.</p></div>
+      <div class="feat"><h3>Focus like a cinema camera</h3><p>Tap to focus, hold to lock exposure and focus, or pull focus by hand with peaking that shows what is sharp.</p></div>
+      <div class="feat"><h3>Grid, histogram, zebra</h3><p>See exposure at a glance and keep the shot level, right on the phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IPHONE ================= -->
+<section id="pro-iphone">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>PRO 02</i> iPhone edition</span>
+      <h2>Made for <span class="gold">iPhone</span>, made for Android</h2>
+      <p class="lede">The same camera in both apps, each in its own style. On iPhone: a Live Island at the top for ON AIR and recording time, the lens rail you know from the iPhone camera, and curved wheels that click under your thumb. You also feel a small tap when you go on air.</p>
+    </div>
+    <div class="split flip">
+      <div class="monitor"><img src="media/pro-iphone.jpg" width="1494" height="698" loading="lazy" alt="FBI Cam on iPhone, on air and recording, with the lens rail, REC button and settings strip."><div class="tally"><span>On air</span><span>FBI Cam on iPhone</span></div></div>
+      <div class="monitor"><img src="media/pro-iphone-wheel.jpg" width="1494" height="698" loading="lazy" alt="FBI Cam on iPhone with the shutter wheel open, showing 1/50 s and 180 degrees."><div class="tally pv"><span>Preview</span><span>Shutter wheel · 1/50 s · 180°</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLIDES ================= -->
+<section id="pro-slides">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>PRO 03</i> Live slides</span>
+      <h2>Fix the slide <span class="gold">while it's live</span></h2>
+      <p class="lede">A typo on the screen in front of everyone? No need to stop, edit, save and import again.</p>
+    </div>
+    <div class="split">
+      <div class="monitor"><img src="media/pro-quickfix.jpg" width="1920" height="1052" loading="lazy" alt="Quick fix: a box drawn over a slide title with the corrected words typed in."><div class="tally pv"><span>Quick fix</span><span>Sunday-Service · slide 3</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Edit file</h3><p>Opens the presentation in PowerPoint, or your PDF app. Press Save and the slides in the studio update by themselves within seconds, including the slide on air. You keep your place in the deck.</p></div>
+        <div class="feat"><h3>Quick fix</h3><p>Drag a box over the mistake, type the correct words, and choose Save and put on air. The colour of the slide is matched for you, and one click puts the original back.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHONE APPS ================= -->
+<section id="pro-phone">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>PRO 04</i> Phone app</span>
+      <h2>Straight from here to <span class="gold">your phone</span></h2>
+      <p class="lede">No app store needed. Open this page on the phone and download FBI Cam directly.</p>
+    </div>
+    <div class="dl">
+      <div class="os" data-os="android">
+        <h3>Android</h3>
+        <p><b>FBI Cam 0.2</b>. Android 8 or newer, including Samsung, Pixel, Tecno, Infinix and Huawei (EMUI). Tap the file when it has downloaded and allow “Install unknown apps” for your browser.</p>
+        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Cam-Android.apk">Download for Android <small>.apk</small></a></div>
+      </div>
+      <div class="os" data-os="iphone">
+        <h3>iPhone</h3>
+        <p><b>FBI Cam for iPhone</b>. iOS 15 or newer. Apple only allows apps on an iPhone through its own install link, so the iPhone app is coming with a direct install link soon.</p>
+        <div class="links"><span class="btn btn-line" aria-disabled="true">Coming soon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRO DOWNLOAD ================= -->
+<section id="pro-download">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>PRO 05</i> Download Pro</span>
+      <h2>FBI Live Studio <span class="gold">Pro</span> for your computer</h2>
+      <p class="lede">Version 1.0. It installs next to the free FBI Live Studio and keeps its own settings. The first time it opens, it asks for your licence key.</p>
+    </div>
+    <div class="dl">
+      <div class="os" data-os="win">
+        <span class="yours">Your computer</span>
+        <h3>Windows</h3>
+        <p><b>Pro 1.0</b>. Windows 10 and 11, 64-bit. If SmartScreen warns about an unknown app, click More info, then Run anyway.</p>
+        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-Setup-1.0.0-x64.exe">Download Pro for Windows <small>.exe</small></a></div>
+      </div>
+      <div class="os" data-os="mac">
+        <span class="yours">Your computer</span>
+        <h3>Mac</h3>
+        <p><b>Pro 1.0</b>. macOS 12 Monterey or newer. The first time, right-click the app and choose Open.</p>
+        <div class="links">
+          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-arm64.dmg">Apple chip (M1–M4) <small>.dmg</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-x64.dmg">Intel Mac <small>.dmg</small></a>
+        </div>
+      </div>
+      <div class="os" data-os="linux">
+        <span class="yours">Your computer</span>
+        <h3>Linux</h3>
+        <p><b>Pro 1.0</b>. AppImage runs anywhere; the .deb suits Ubuntu, Debian and Mint. Also built for ARM64.</p>
+        <div class="links">
+          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-x86_64.AppImage">AppImage <small>x64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-amd64.deb">.deb <small>x64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-arm64.AppImage">AppImage <small>ARM64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.0/FBI-Live-Studio-Pro-1.0.0-arm64.deb">.deb <small>ARM64</small></a>
+        </div>
+      </div>
+    </div>
+    <div class="licence-note">
+      <h3>Licence</h3>
+      <p>FBI Live Studio Pro needs a licence key from Film Beyond Imagination (FBI). Pro is in its first productions right now, so licences are not on sale yet. To be among the first, ask us at <a href="https://live.fbigh.com">live.fbigh.com</a>. Everything else stays free in <a href="#free">FBI Live Studio</a>.</p>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#free">Next: <b>The free FBI Live Studio</b> →</a></nav>
+</div>
+
+<div class="page" data-page="home" data-title="Free studio">
 <!-- ================= HERO ================= -->
-<div class="hero">
+<div class="hero" id="free">
   <div class="wrap">
     <div>
       <div class="eyebrow">Film Beyond Imagination (FBI) presents</div>
@@ -879,7 +1042,7 @@ footer a{color:var(--paper)}
 // Highlight the visitor's own system.
 (function () {
   var ua = navigator.userAgent, os = /Mac|iPhone|iPad/.test(ua) ? 'mac' : /Win/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : '';
-  var card = os && document.querySelector('.os[data-os="' + os + '"]'); if (card) card.classList.add('mine');
+  if (os) document.querySelectorAll('.os[data-os="' + os + '"]').forEach(function (c) { c.classList.add('mine'); });
 })();
 // Point the download buttons at the newest release when GitHub can be reached; otherwise the 2.4.3 links stay.
 (function () {
@@ -920,7 +1083,7 @@ document.querySelectorAll('#tutorial ol button').forEach(b => b.addEventListener
     pages.forEach(p => p.classList.toggle('on', p === page));
     document.querySelectorAll('video').forEach(v => { if (!page.contains(v)) v.pause(); });
     nav.querySelectorAll('a').forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); a.toggleAttribute('aria-current', pageOf(t) === page); if (pageOf(t) === page) a.setAttribute('aria-current', 'page'); });
-    document.title = page.dataset.page === 'home' ? 'FBI Live Studio — free live production and church presentation' : page.dataset.title.replace('&amp;', '&') + ' — FBI Live Studio';
+    document.title = page.dataset.page === 'pro' ? 'FBI Live Studio Pro — phones as pro cameras, live slide editing' : page.dataset.page === 'home' ? 'FBI Live Studio — free live production and church presentation' : page.dataset.title.replace('&amp;', '&') + ' — FBI Live Studio';
     const first = page.querySelector('section, .hero');
     if (!target || target === first || changed && target === page.querySelector('section')) window.scrollTo(0, 0);
     else target.scrollIntoView();
