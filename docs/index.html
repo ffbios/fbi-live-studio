@@ -33,7 +33,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}
@@ -59,7 +59,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mark::after{content:"";position:absolute;left:13px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 11px 0 -1px transparent}
 .mark i{position:absolute;left:13px;top:17px;width:9px;height:4px;background:var(--paper)}
 .bar nav{display:flex;gap:20px;margin-left:auto}
-.bar nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.92rem}
+.bar nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
 .bar nav a:hover{color:var(--paper)}
 .tc{font:500 .85rem var(--mono);color:var(--mute);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .tc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s steps(1) infinite}
@@ -148,6 +148,32 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .tut ol button.hot{background:rgba(216,180,80,.12)}.tut ol button.hot b{color:var(--gold)}
 .tut .note{color:var(--mute);font-size:.85rem;margin-top:14px}
 @media (max-width:900px){.tut{grid-template-columns:1fr}.tut ol{max-height:none}}
+/* pages: one page at a time instead of one long scroll */
+.page{display:none}
+.page.on{display:block;animation:pagein .35s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page>section:first-child{border-top:0}
+.bar nav a[aria-current="page"]{color:var(--gold2)}
+.bar nav a[aria-current="page"]::after{content:"";display:block;height:2px;background:var(--gold);margin-top:4px;border-radius:2px}
+.pnext{display:flex;justify-content:flex-end;padding-block:8px 64px}
+.pnext a{color:var(--paper);text-decoration:none;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.pnext a b{color:var(--gold2)}
+.pnext a:hover{border-color:var(--gold)}
+.explore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xcard{display:grid;gap:8px;padding:24px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--paper);text-decoration:none}
+.xcard b{font-size:1.15rem}
+.xcard span{color:var(--mute);font-size:.95rem}
+.xcard:hover{border-color:var(--gold);background:rgba(216,180,80,.06)}
+.xcard.hot{border-color:rgba(216,180,80,.55);background:rgba(216,180,80,.10)}
+.xcard.hot b{color:var(--gold2)}
+@media (max-width:900px){.explore{grid-template-columns:1fr}}
+.menubtn{all:unset;display:none;cursor:pointer;margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--paper);font-weight:700;font-size:.9rem}
+@media (max-width:900px){
+  .menubtn{display:inline-block}
+  .bar nav.open{display:flex;position:absolute;left:0;right:0;top:60px;flex-direction:column;gap:0;background:rgba(7,9,12,.97);border-bottom:1px solid var(--line);padding:8px 20px 16px}
+  .bar nav.open a{padding:12px 0;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .bar nav.open a[aria-current="page"]::after{display:none}
+}
 /* film */
 .ostabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .ostabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:8px;border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:.92rem}
@@ -222,14 +248,15 @@ footer a{color:var(--paper)}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="FBI Live Studio, back to top"><span class="mark"><i></i></span>FBI <b>Live</b> Studio</a>
-    <nav aria-label="Sections">
+    <button class="menubtn" type="button" aria-expanded="false" aria-controls="sitenav">Menu</button>
+    <nav aria-label="Pages" id="sitenav">
       <a href="#switch">Switcher</a>
       <a href="#church">Church</a>
       <a href="#stream">Streaming</a>
       <a href="#tv">TV &amp; NDI</a>
-      <a href="#tutorial">Tutorial</a>
       <a href="#controls">Pro controls</a>
       <a href="#mac">Mac</a>
+      <a href="#tutorial">Tutorial</a>
       <a href="#faq">FAQ</a>
     </nav>
     <span class="tc" aria-hidden="true" id="tc">00:00:00:00</span>
@@ -239,6 +266,7 @@ footer a{color:var(--paper)}
 
 <main id="top">
 
+<div class="page" data-page="home" data-title="Home">
 <!-- ================= HERO ================= -->
 <div class="hero">
   <div class="wrap">
@@ -285,47 +313,29 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
-<!-- ================= TUTORIAL ================= -->
-<section id="tutorial">
+<!-- ================= EXPLORE ================= -->
+<section id="explore">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chan"><i>GUIDE</i> Full tutorial</span>
-      <h2>Learn the whole studio in <span class="gold">11 minutes</span></h2>
-      <p class="lede">A step-by-step walkthrough with voiceover: install, the screen, switching, titles, Bible and songs, streaming, vertical video, NDI®, TV playout, and ISO recording, where every camera is recorded to its own file. Click a chapter to jump straight to it.</p>
+      <span class="chan"><i>MENU</i> What's inside</span>
+      <h2>Pick what you <span class="gold">need</span></h2>
     </div>
-    <div class="tut">
-      <video id="tutVideo" controls preload="metadata" playsinline poster="media/tutorial-poster.jpg">
-        <source src="media/tutorial.mp4" type="video/mp4">
-        <track kind="subtitles" src="media/tutorial.vtt" srclang="en" label="English">
-      </video>
-      <div>
-      <ol aria-label="Tutorial chapters">
-        <li><button type="button" data-t="10"><time>0:10</time>Welcome</button></li>
-        <li><button type="button" data-t="42"><time>0:42</time>Download and install</button></li>
-        <li><button type="button" data-t="77"><time>1:17</time>A tour of the screen</button></li>
-        <li><button type="button" data-t="156"><time>2:36</time>Choosing your format</button></li>
-        <li><button type="button" data-t="194"><time>3:14</time>Adding inputs</button></li>
-        <li><button type="button" data-t="244"><time>4:04</time>Switching</button></li>
-        <li><button type="button" data-t="266"><time>4:26</time>Overlays and titles</button></li>
-        <li><button type="button" data-t="300"><time>5:00</time>Church: Bible, songs and slides</button></li>
-        <li><button type="button" data-t="340"><time>5:40</time>Audio</button></li>
-        <li><button type="button" data-t="356" class="hot"><time>5:56</time>ISO recording and MultiCorder <b>★</b></button></li>
-        <li><button type="button" data-t="416"><time>6:56</time>Recording the program</button></li>
-        <li><button type="button" data-t="429"><time>7:09</time>Streaming everywhere</button></li>
-        <li><button type="button" data-t="464"><time>7:44</time>Vertical 9:16</button></li>
-        <li><button type="button" data-t="488"><time>8:08</time>NDI in and out</button></li>
-        <li><button type="button" data-t="523"><time>8:43</time>TV playout</button></li>
-        <li><button type="button" data-t="553"><time>9:13</time>Bring the world in</button></li>
-        <li><button type="button" data-t="581"><time>9:41</time>Settings and performance</button></li>
-        <li><button type="button" data-t="612"><time>10:12</time>A full service, start to finish</button></li>
-        <li><button type="button" data-t="641"><time>10:41</time>Close</button></li>
-      </ol>
-      <p class="note">© 2026 Film Beyond Imagination (FBI). All rights reserved. This tutorial may not be copied, re-uploaded or sold without written permission.</p>
-      </div>
+    <div class="explore">
+      <a class="xcard hot" href="#stream"><b>Record every camera · ISO</b><span>Every camera, capture card and NDI® source to its own file, built in and free.</span></a>
+      <a class="xcard" href="#switch"><b>Switcher</b><span>Cameras, inputs, transitions, titles and the audio mixer.</span></a>
+      <a class="xcard" href="#church"><b>Church</b><span>Bible, songs, slides and up to four screens.</span></a>
+      <a class="xcard" href="#stream"><b>Streaming</b><span>19 platforms at once, vertical 9:16, guests and comments.</span></a>
+      <a class="xcard" href="#tv"><b>TV &amp; NDI®</b><span>24/7 playout, IPTV, internet TV, NDI® and SDI.</span></a>
+      <a class="xcard" href="#controls"><b>Pro controls</b><span>Add Input window, control bar, settings, PAL and NTSC.</span></a>
+      <a class="xcard" href="#mac"><b>Made for Mac</b><span>Its own Mac design for Apple chip and Intel.</span></a>
+      <a class="xcard" href="#tutorial"><b>Tutorial</b><span>Learn the whole studio in 11 minutes.</span></a>
+      <a class="xcard" href="#download"><b>Download</b><span>Windows, Mac and Linux. Free.</span></a>
     </div>
   </div>
 </section>
+</div>
 
+<div class="page" data-page="switcher" data-title="Switcher">
 <!-- ================= SWITCHER ================= -->
 <section id="switch">
   <div class="wrap">
@@ -412,6 +422,26 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
+<!-- ================= AUDIO ================= -->
+<section id="audio">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 05</i> Sound</span>
+      <h2>An audio mixer that <span class="gold">won't clip</span></h2>
+      <p class="lede">Every source gets a fader. A limiter on the master keeps the stream from distorting, even when the choir hits the high note.</p>
+    </div>
+    <div class="grid3" style="margin-top:0">
+      <div class="feat"><h3>Faders and meters</h3><p>A fader and level meter for every source, with Mute, Solo for headphones, Master, and Bus A and B sends.</p></div>
+      <div class="feat"><h3>Audio follows video</h3><p>Turn on AFV and a source's sound comes up when you take it to air and goes away when you cut off it.</p></div>
+      <div class="feat"><h3>Per-channel processing</h3><p>EQ, compressor, gain, pan and a lip-sync delay to line up sound with a camera that runs late.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#church">Next: <b>Church</b> →</a></nav>
+</div>
+
+<div class="page" data-page="church" data-title="Church">
 <!-- ================= CHURCH ================= -->
 <section id="church">
   <div class="wrap">
@@ -442,22 +472,10 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
-<!-- ================= AUDIO ================= -->
-<section id="audio">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="chan"><i>CH 05</i> Sound</span>
-      <h2>An audio mixer that <span class="gold">won't clip</span></h2>
-      <p class="lede">Every source gets a fader. A limiter on the master keeps the stream from distorting, even when the choir hits the high note.</p>
-    </div>
-    <div class="grid3" style="margin-top:0">
-      <div class="feat"><h3>Faders and meters</h3><p>A fader and level meter for every source, with Mute, Solo for headphones, Master, and Bus A and B sends.</p></div>
-      <div class="feat"><h3>Audio follows video</h3><p>Turn on AFV and a source's sound comes up when you take it to air and goes away when you cut off it.</p></div>
-      <div class="feat"><h3>Per-channel processing</h3><p>EQ, compressor, gain, pan and a lip-sync delay to line up sound with a camera that runs late.</p></div>
-    </div>
-  </div>
-</section>
+<nav class="pnext wrap" aria-label="Next page"><a href="#stream">Next: <b>Streaming</b> →</a></nav>
+</div>
 
+<div class="page" data-page="streaming" data-title="Streaming">
 <!-- ================= STREAMING ================= -->
 <section id="stream">
   <div class="wrap">
@@ -525,70 +543,6 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
-<!-- ================= BROADCAST / TV ================= -->
-<section id="tv">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="chan"><i>NEW</i> Broadcast</span>
-      <h2>Built for <span class="gold">TV stations</span> too</h2>
-      <p class="lede">Feed a TV station, run your own internet TV channel, connect to the rest of the studio over NDI®, and leave the channel running day and night.</p>
-    </div>
-    <img class="feature-shot" src="media/pack-tv.jpg" width="1920" height="1080" loading="lazy" alt="The TV tab running a 24/7 playout schedule on a laptop, with the channel on air on a TV labelled FBI TV One, and labels for NDI, SDI, IPTV and internet TV.">
-    <div class="grid3" style="margin-top:0">
-      <div class="feat"><h3>NDI® in</h3><p>Every NDI source on your network shows up in Add input: PTZ and NDI cameras, vMix, OBS, TriCaster, phones and other computers, with picture and sound.</p></div>
-      <div class="feat"><h3>NDI® out</h3><p>Send the program, or the vertical picture, to the network as an NDI source for NDI monitors, converters, recorders and other studios.</p></div>
-      <div class="feat"><h3>SDI out</h3><p>Out of a Blackmagic DeckLink or UltraStudio card in broadcast formats from 720p50 to 1080p60, including 1080i50 and 1080i59.94.</p></div>
-      <div class="feat"><h3>TV &amp; IPTV feeds</h3><p>Broadcast MPEG-TS over UDP multicast, RTP or SRT with your channel name, provider, service ID and constant bitrate, for transmitters, cable, satellite uplinks and IPTV headends.</p></div>
-      <div class="feat"><h3>Internet TV channel</h3><p>An HLS channel (.m3u8) for smart-TV apps, Roku, Fire TV, Android TV, OTT platforms and websites. Serve it in the building or upload it to your server or CDN.</p></div>
-      <div class="feat"><h3>24/7 playout</h3><p>A schedule runs the channel by itself: programmes in order, timed shows on the clock and a filler in between, so the screen never goes black. Take over by hand at any time.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRO CONTROLS ================= -->
-<section id="controls">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="chan"><i>NEW</i> Pro controls</span>
-      <h2>Everything a <span class="gold">broadcast operator</span> expects</h2>
-      <p class="lede">A visual Add Input window, a control bar for the whole show, a proper Settings window, and every PAL and NTSC format, progressive or interlaced.</p>
-    </div>
-    <div class="duo">
-      <figure><img src="media/25-add-input.jpg" width="1100" height="680" loading="lazy" alt="The Add input window with source types on the left and NDI sources with live preview pictures and receive options on the right."><figcaption>Add Input: every source type in one window, NDI® with live previews</figcaption></figure>
-      <figure><img src="media/26-settings.jpg" width="1100" height="680" loading="lazy" alt="The Settings window on the Performance page, showing the graphics card in use, the encoder and performance options."><figcaption>Settings: performance tuned to your computer</figcaption></figure>
-    </div>
-    <img class="barshot" src="media/27-bar.jpg" width="1560" height="80" loading="lazy" alt="The control bar: Add input, Record, External, Stream, MultiCorder, Playlist and Overlay, each with a settings gear.">
-    <div class="grid3">
-      <div class="feat"><h3>Add Input window</h3><p>Video, playlist, cameras, NDI®, screen, stream/SRT, replay, stinger, images, photos, PowerPoint, colour, bars, audio, titles, layouts and FBI Call, with the input number to add at.</p></div>
-      <div class="feat"><h3>NDI® receive options</h3><p>Low bandwidth, low latency, audio only, a bigger buffer for busy networks, and PsF / interlaced handling for 1080i cameras.</p></div>
-      <div class="feat"><h3>Control bar</h3><p>Record, External outputs, Stream, MultiCorder (every input to its own file), Playlist and Overlays, each with its settings one click away, plus snapshot and lock.</p></div>
-      <div class="feat"><h3>Live status</h3><p>Format, frames per second, render time and CPU use, for the app and the whole computer, always on screen.</p></div>
-      <div class="feat"><h3>Performance settings</h3><p>Graphics card in use, low latency capture, high input performance mode, keep the computer awake while live, and CPU / graphics alerts.</p></div>
-      <div class="feat"><h3>PAL &amp; NTSC, p &amp; i</h3><p>1080i50, 1080i59.94, 576i PAL SD, 480i NTSC SD, plus 4K, 1440p, 1080p and 720p at 23.976 up to 60 frames.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= MAC ================= -->
-<section id="mac">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="chan"><i>NEW</i> Made for Mac</span>
-      <h2>A studio that feels <span class="gold">at home on a Mac</span></h2>
-      <p class="lede">On a Mac, FBI Live Studio has its own design: your sources in a sidebar, a big Program viewer, the Mac menu bar and ⌘ shortcuts, frosted glass and Apple's own font. Windows keeps its own.</p>
-    </div>
-    <div class="duo">
-      <figure><img src="media/28-mac-studio.jpg" width="1440" height="880" loading="lazy" alt="FBI Live Studio on a Mac: traffic lights in the toolbar, a Sources sidebar, a centred workspace switcher, a big Program monitor with Preview and the transition desk beside it."><figcaption>Studio view: sources on the left, a big Program viewer</figcaption></figure>
-      <figure><img src="media/29-mac-bible.jpg" width="1440" height="880" loading="lazy" alt="The Mac edition with the Bible workspace open under the viewer."><figcaption>Bible workspace under the viewer, presenter controls on their own row</figcaption></figure>
-    </div>
-    <div class="grid3">
-      <div class="feat"><h3>Mac menu bar</h3><p>FBI Live Studio, Show, Edit, Input, Output, View, Window and Help, with ⌘S, ⌘I, ⌘R, ⌘M and ⌘, shortcuts.</p></div>
-      <div class="feat"><h3>Native window</h3><p>Traffic lights in the toolbar and the Mac's see-through blur behind the sidebars and controls.</p></div>
-      <div class="feat"><h3>Apple chip and Intel</h3><p>Uses Apple VideoToolbox for encoding, and adapts from a 13" MacBook Air to a Studio Display.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= GUESTS ================= -->
 <section id="guests">
   <div class="wrap">
@@ -623,26 +577,123 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
-<!-- ================= GALLERY ================= -->
-<section id="tour">
+<nav class="pnext wrap" aria-label="Next page"><a href="#tv">Next: <b>TV & NDI</b> →</a></nav>
+</div>
+
+<div class="page" data-page="tv" data-title="TV &amp; NDI">
+<!-- ================= BROADCAST / TV ================= -->
+<section id="tv">
   <div class="wrap">
     <div class="sec-head">
-      <span class="chan"><i>CH 08</i> Tour</span>
-      <h2>Every screen is <span class="gold">the real thing</span></h2>
+      <span class="chan"><i>NEW</i> Broadcast</span>
+      <h2>Built for <span class="gold">TV stations</span> too</h2>
+      <p class="lede">Feed a TV station, run your own internet TV channel, connect to the rest of the studio over NDI®, and leave the channel running day and night.</p>
     </div>
-    <div class="shots">
-      <figure><img src="media/11-tv.jpg" width="1600" height="900" loading="lazy" alt="The TV tab with the 24/7 playout schedule on air."><figcaption><span class="newb">New</span>TV tab: 24/7 playout on air</figcaption></figure>
-      <figure class="tall"><img src="media/15-vertical.jpg" width="540" height="960" loading="lazy" alt="The vertical 9:16 picture with John 3:16 redrawn for a phone screen."><figcaption><span class="newb">New</span>The vertical 9:16 picture</figcaption></figure>
-      <figure><img src="media/13-ndi-menu.jpg" width="1600" height="900" loading="lazy" alt="Add input listing an NDI source found on the network."><figcaption><span class="newb">New</span>NDI® sources found on the network</figcaption></figure>
-      <figure><img src="media/14-stream-vertical.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab with TikTok and YouTube Shorts set to Vertical 9:16."><figcaption><span class="newb">New</span>Vertical streams for TikTok and Shorts</figcaption></figure>
-      <figure><img src="media/10-studio24.jpg" width="1600" height="900" loading="lazy" alt="The Screens tab with the vertical 9:16 settings and a live preview."><figcaption><span class="newb">New</span>Fourth output and vertical settings</figcaption></figure>
-      <figure><img src="media/01-studio.jpg" width="1600" height="900" loading="lazy" alt="The main studio window."><figcaption>The studio: Preview, Program, inputs, overlays and mixer</figcaption></figure>
-      <figure><img src="media/03-stream.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab."><figcaption>Stream to several platforms at once</figcaption></figure>
-      <figure><img src="media/04-titles.jpg" width="1600" height="900" loading="lazy" alt="The Titles tab."><figcaption>Animated FBI title designs</figcaption></figure>
-      <figure><img src="media/05-bible.jpg" width="1600" height="900" loading="lazy" alt="The Bible tab."><figcaption>The Bible tab with 20 built-in versions</figcaption></figure>
-      <figure><img src="media/06-bible-live.jpg" width="1600" height="900" loading="lazy" alt="A verse on air."><figcaption>John 3:16 on air</figcaption></figure>
-      <figure><img src="media/08-call.jpg" width="1600" height="900" loading="lazy" alt="The Call tab."><figcaption>FBI Call: remote guests</figcaption></figure>
-      <figure><img src="media/09-social.jpg" width="1600" height="900" loading="lazy" alt="The Social tab."><figcaption>FBI Social: live comments</figcaption></figure>
+    <img class="feature-shot" src="media/pack-tv.jpg" width="1920" height="1080" loading="lazy" alt="The TV tab running a 24/7 playout schedule on a laptop, with the channel on air on a TV labelled FBI TV One, and labels for NDI, SDI, IPTV and internet TV.">
+    <div class="grid3" style="margin-top:0">
+      <div class="feat"><h3>NDI® in</h3><p>Every NDI source on your network shows up in Add input: PTZ and NDI cameras, vMix, OBS, TriCaster, phones and other computers, with picture and sound.</p></div>
+      <div class="feat"><h3>NDI® out</h3><p>Send the program, or the vertical picture, to the network as an NDI source for NDI monitors, converters, recorders and other studios.</p></div>
+      <div class="feat"><h3>SDI out</h3><p>Out of a Blackmagic DeckLink or UltraStudio card in broadcast formats from 720p50 to 1080p60, including 1080i50 and 1080i59.94.</p></div>
+      <div class="feat"><h3>TV &amp; IPTV feeds</h3><p>Broadcast MPEG-TS over UDP multicast, RTP or SRT with your channel name, provider, service ID and constant bitrate, for transmitters, cable, satellite uplinks and IPTV headends.</p></div>
+      <div class="feat"><h3>Internet TV channel</h3><p>An HLS channel (.m3u8) for smart-TV apps, Roku, Fire TV, Android TV, OTT platforms and websites. Serve it in the building or upload it to your server or CDN.</p></div>
+      <div class="feat"><h3>24/7 playout</h3><p>A schedule runs the channel by itself: programmes in order, timed shows on the clock and a filler in between, so the screen never goes black. Take over by hand at any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#controls">Next: <b>Pro controls</b> →</a></nav>
+</div>
+
+<div class="page" data-page="controls" data-title="Pro controls">
+<!-- ================= PRO CONTROLS ================= -->
+<section id="controls">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Pro controls</span>
+      <h2>Everything a <span class="gold">broadcast operator</span> expects</h2>
+      <p class="lede">A visual Add Input window, a control bar for the whole show, a proper Settings window, and every PAL and NTSC format, progressive or interlaced.</p>
+    </div>
+    <div class="duo">
+      <figure><img src="media/25-add-input.jpg" width="1100" height="680" loading="lazy" alt="The Add input window with source types on the left and NDI sources with live preview pictures and receive options on the right."><figcaption>Add Input: every source type in one window, NDI® with live previews</figcaption></figure>
+      <figure><img src="media/26-settings.jpg" width="1100" height="680" loading="lazy" alt="The Settings window on the Performance page, showing the graphics card in use, the encoder and performance options."><figcaption>Settings: performance tuned to your computer</figcaption></figure>
+    </div>
+    <img class="barshot" src="media/27-bar.jpg" width="1560" height="80" loading="lazy" alt="The control bar: Add input, Record, External, Stream, MultiCorder, Playlist and Overlay, each with a settings gear.">
+    <div class="grid3">
+      <div class="feat"><h3>Add Input window</h3><p>Video, playlist, cameras, NDI®, screen, stream/SRT, replay, stinger, images, photos, PowerPoint, colour, bars, audio, titles, layouts and FBI Call, with the input number to add at.</p></div>
+      <div class="feat"><h3>NDI® receive options</h3><p>Low bandwidth, low latency, audio only, a bigger buffer for busy networks, and PsF / interlaced handling for 1080i cameras.</p></div>
+      <div class="feat"><h3>Control bar</h3><p>Record, External outputs, Stream, MultiCorder (every input to its own file), Playlist and Overlays, each with its settings one click away, plus snapshot and lock.</p></div>
+      <div class="feat"><h3>Live status</h3><p>Format, frames per second, render time and CPU use, for the app and the whole computer, always on screen.</p></div>
+      <div class="feat"><h3>Performance settings</h3><p>Graphics card in use, low latency capture, high input performance mode, keep the computer awake while live, and CPU / graphics alerts.</p></div>
+      <div class="feat"><h3>PAL &amp; NTSC, p &amp; i</h3><p>1080i50, 1080i59.94, 576i PAL SD, 480i NTSC SD, plus 4K, 1440p, 1080p and 720p at 23.976 up to 60 frames.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#mac">Next: <b>Mac</b> →</a></nav>
+</div>
+
+<div class="page" data-page="mac" data-title="Mac">
+<!-- ================= MAC ================= -->
+<section id="mac">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Made for Mac</span>
+      <h2>A studio that feels <span class="gold">at home on a Mac</span></h2>
+      <p class="lede">On a Mac, FBI Live Studio has its own design: your sources in a sidebar, a big Program viewer, the Mac menu bar and ⌘ shortcuts, frosted glass and Apple's own font. Windows keeps its own.</p>
+    </div>
+    <div class="duo">
+      <figure><img src="media/28-mac-studio.jpg" width="1440" height="880" loading="lazy" alt="FBI Live Studio on a Mac: traffic lights in the toolbar, a Sources sidebar, a centred workspace switcher, a big Program monitor with Preview and the transition desk beside it."><figcaption>Studio view: sources on the left, a big Program viewer</figcaption></figure>
+      <figure><img src="media/29-mac-bible.jpg" width="1440" height="880" loading="lazy" alt="The Mac edition with the Bible workspace open under the viewer."><figcaption>Bible workspace under the viewer, presenter controls on their own row</figcaption></figure>
+    </div>
+    <div class="grid3">
+      <div class="feat"><h3>Mac menu bar</h3><p>FBI Live Studio, Show, Edit, Input, Output, View, Window and Help, with ⌘S, ⌘I, ⌘R, ⌘M and ⌘, shortcuts.</p></div>
+      <div class="feat"><h3>Native window</h3><p>Traffic lights in the toolbar and the Mac's see-through blur behind the sidebars and controls.</p></div>
+      <div class="feat"><h3>Apple chip and Intel</h3><p>Uses Apple VideoToolbox for encoding, and adapts from a 13" MacBook Air to a Studio Display.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#tutorial">Next: <b>Tutorial</b> →</a></nav>
+</div>
+
+<div class="page" data-page="tutorial" data-title="Tutorial">
+<!-- ================= TUTORIAL ================= -->
+<section id="tutorial">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>GUIDE</i> Full tutorial</span>
+      <h2>Learn the whole studio in <span class="gold">11 minutes</span></h2>
+      <p class="lede">A step-by-step walkthrough with voiceover: install, the screen, switching, titles, Bible and songs, streaming, vertical video, NDI®, TV playout, and ISO recording, where every camera is recorded to its own file. Click a chapter to jump straight to it.</p>
+    </div>
+    <div class="tut">
+      <video id="tutVideo" controls preload="metadata" playsinline poster="media/tutorial-poster.jpg">
+        <source src="media/tutorial.mp4" type="video/mp4">
+        <track kind="subtitles" src="media/tutorial.vtt" srclang="en" label="English">
+      </video>
+      <div>
+      <ol aria-label="Tutorial chapters">
+        <li><button type="button" data-t="10"><time>0:10</time>Welcome</button></li>
+        <li><button type="button" data-t="42"><time>0:42</time>Download and install</button></li>
+        <li><button type="button" data-t="77"><time>1:17</time>A tour of the screen</button></li>
+        <li><button type="button" data-t="156"><time>2:36</time>Choosing your format</button></li>
+        <li><button type="button" data-t="194"><time>3:14</time>Adding inputs</button></li>
+        <li><button type="button" data-t="244"><time>4:04</time>Switching</button></li>
+        <li><button type="button" data-t="266"><time>4:26</time>Overlays and titles</button></li>
+        <li><button type="button" data-t="300"><time>5:00</time>Church: Bible, songs and slides</button></li>
+        <li><button type="button" data-t="340"><time>5:40</time>Audio</button></li>
+        <li><button type="button" data-t="356" class="hot"><time>5:56</time>ISO recording and MultiCorder <b>★</b></button></li>
+        <li><button type="button" data-t="416"><time>6:56</time>Recording the program</button></li>
+        <li><button type="button" data-t="429"><time>7:09</time>Streaming everywhere</button></li>
+        <li><button type="button" data-t="464"><time>7:44</time>Vertical 9:16</button></li>
+        <li><button type="button" data-t="488"><time>8:08</time>NDI in and out</button></li>
+        <li><button type="button" data-t="523"><time>8:43</time>TV playout</button></li>
+        <li><button type="button" data-t="553"><time>9:13</time>Bring the world in</button></li>
+        <li><button type="button" data-t="581"><time>9:41</time>Settings and performance</button></li>
+        <li><button type="button" data-t="612"><time>10:12</time>A full service, start to finish</button></li>
+        <li><button type="button" data-t="641"><time>10:41</time>Close</button></li>
+      </ol>
+      <p class="note">© 2026 Film Beyond Imagination (FBI). All rights reserved. This tutorial may not be copied, re-uploaded or sold without written permission.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -675,6 +726,34 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
+<!-- ================= GALLERY ================= -->
+<section id="tour">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>CH 08</i> Tour</span>
+      <h2>Every screen is <span class="gold">the real thing</span></h2>
+    </div>
+    <div class="shots">
+      <figure><img src="media/11-tv.jpg" width="1600" height="900" loading="lazy" alt="The TV tab with the 24/7 playout schedule on air."><figcaption><span class="newb">New</span>TV tab: 24/7 playout on air</figcaption></figure>
+      <figure class="tall"><img src="media/15-vertical.jpg" width="540" height="960" loading="lazy" alt="The vertical 9:16 picture with John 3:16 redrawn for a phone screen."><figcaption><span class="newb">New</span>The vertical 9:16 picture</figcaption></figure>
+      <figure><img src="media/13-ndi-menu.jpg" width="1600" height="900" loading="lazy" alt="Add input listing an NDI source found on the network."><figcaption><span class="newb">New</span>NDI® sources found on the network</figcaption></figure>
+      <figure><img src="media/14-stream-vertical.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab with TikTok and YouTube Shorts set to Vertical 9:16."><figcaption><span class="newb">New</span>Vertical streams for TikTok and Shorts</figcaption></figure>
+      <figure><img src="media/10-studio24.jpg" width="1600" height="900" loading="lazy" alt="The Screens tab with the vertical 9:16 settings and a live preview."><figcaption><span class="newb">New</span>Fourth output and vertical settings</figcaption></figure>
+      <figure><img src="media/01-studio.jpg" width="1600" height="900" loading="lazy" alt="The main studio window."><figcaption>The studio: Preview, Program, inputs, overlays and mixer</figcaption></figure>
+      <figure><img src="media/03-stream.jpg" width="1600" height="900" loading="lazy" alt="The Stream tab."><figcaption>Stream to several platforms at once</figcaption></figure>
+      <figure><img src="media/04-titles.jpg" width="1600" height="900" loading="lazy" alt="The Titles tab."><figcaption>Animated FBI title designs</figcaption></figure>
+      <figure><img src="media/05-bible.jpg" width="1600" height="900" loading="lazy" alt="The Bible tab."><figcaption>The Bible tab with 20 built-in versions</figcaption></figure>
+      <figure><img src="media/06-bible-live.jpg" width="1600" height="900" loading="lazy" alt="A verse on air."><figcaption>John 3:16 on air</figcaption></figure>
+      <figure><img src="media/08-call.jpg" width="1600" height="900" loading="lazy" alt="The Call tab."><figcaption>FBI Call: remote guests</figcaption></figure>
+      <figure><img src="media/09-social.jpg" width="1600" height="900" loading="lazy" alt="The Social tab."><figcaption>FBI Social: live comments</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#download">Next: <b>Download</b> →</a></nav>
+</div>
+
+<div class="page" data-page="download" data-title="Download">
 <!-- ================= DOWNLOAD ================= -->
 <section id="download">
   <div class="wrap">
@@ -728,6 +807,10 @@ footer a{color:var(--paper)}
   </div>
 </section>
 
+<nav class="pnext wrap" aria-label="Next page"><a href="#faq">Next: <b>FAQ</b> →</a></nav>
+</div>
+
+<div class="page" data-page="faq" data-title="FAQ">
 <!-- ================= FAQ ================= -->
 <section id="faq">
   <div class="wrap">
@@ -750,6 +833,10 @@ footer a{color:var(--paper)}
     </div>
   </div>
 </section>
+
+<nav class="pnext wrap" aria-label="Next page"><a href="#top">Next: <b>Back to home</b> →</a></nav>
+</div>
+
 
 <div class="closer">
   <div class="wrap closer-grid">
@@ -816,6 +903,29 @@ footer a{color:var(--paper)}
 })();
 // Tutorial chapters: jump the video to the chapter's time.
 document.querySelectorAll('#tutorial ol button').forEach(b => b.addEventListener('click', () => { const v = document.getElementById('tutVideo'); v.currentTime = +b.dataset.t; v.play(); }));
+</script>
+<script>
+// Pages: show the page that holds the linked section, so each menu item opens its own page.
+(() => {
+  const pages = [...document.querySelectorAll('.page')], nav = document.getElementById('sitenav'), btn = document.querySelector('.menubtn');
+  const pageOf = el => el && el.closest('.page');
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || 'top';
+    const target = id === 'top' ? null : document.getElementById(id);
+    const page = pageOf(target) || pages[0];
+    const changed = !page.classList.contains('on');
+    pages.forEach(p => p.classList.toggle('on', p === page));
+    document.querySelectorAll('video').forEach(v => { if (!page.contains(v)) v.pause(); });
+    nav.querySelectorAll('a').forEach(a => { const t = document.getElementById(a.getAttribute('href').slice(1)); a.toggleAttribute('aria-current', pageOf(t) === page); if (pageOf(t) === page) a.setAttribute('aria-current', 'page'); });
+    document.title = page.dataset.page === 'home' ? 'FBI Live Studio — free live production and church presentation' : page.dataset.title.replace('&amp;', '&') + ' — FBI Live Studio';
+    const first = page.querySelector('section, .hero');
+    if (!target || target === first || changed && target === page.querySelector('section')) window.scrollTo(0, 0);
+    else target.scrollIntoView();
+    nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  window.addEventListener('hashchange', show); show();
+})();
 </script>
 </body>
 </html>
