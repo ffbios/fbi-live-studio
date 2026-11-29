@@ -42,287 +42,284 @@ deb package, on PC or ARM.
 01:11.225 --> 01:16.998
 The first time it starts, allow the camera and microphone so your devices appear.
 
-01:18.798 --> 01:27.552
+01:18.798 --> 01:27.521
 At the top is the status bar: the Stream and Record buttons, the clock, on-air and recording time, and live engine stats.
 
-01:27.552 --> 01:32.159
+01:27.521 --> 01:32.112
 Below it, Preview is on the left and Program on the right.
 
-01:32.159 --> 01:35.253
+01:32.112 --> 01:35.194
 Program is what your audience sees.
 
-01:35.253 --> 01:37.754
+01:35.194 --> 01:37.687
 Preview is what goes next.
 
-01:37.754 --> 01:44.665
-Between them is the transition desk: Fade, Wipe, Dip, Zoom, Cut, the T-bar and Fade to Black.
+01:37.687 --> 01:47.525
+Between them is the transition desk: Fade, Wipe, Dip, Zoom, Cut, the T-bar and Fade to Black, and right under it, the ten overlay buttons.
 
-01:44.665 --> 01:49.206
-Under them is the overlay row, with ten overlay channels.
+01:47.525 --> 01:54.411
+Below the monitors are the workspaces: Inputs, Bible, Songs, Slides, Titles, Call and Social.
 
-01:49.206 --> 01:55.262
-Then come the workspaces: Inputs, Bible, Songs, Slides, Titles, Call and Social.
-
-01:55.262 --> 02:00.922
+01:54.411 --> 02:00.051
 The Inputs workspace holds every camera, video, picture and title you add.
 
-02:00.922 --> 02:11.453
+02:00.051 --> 02:10.545
 On the right is the inspector, with settings for the selected input, plus Stream, Screens, TV, Replay and Transitions, and the audio mixer below it.
 
-02:11.453 --> 02:23.630
+02:10.545 --> 02:22.678
 At the bottom is the control bar: Add Input, Record, External, Stream, MultiCorder, Playlist and Overlay, with live stats for format, frames per second, render time and CPU.
 
-02:23.630 --> 02:35.609
-On Mac, the layout is its own: a sources sidebar, a big Program viewer with Preview beside it, the workspaces centred on top, the Mac menu bar, and Command-key shortcuts.
+02:22.678 --> 02:37.632
+On Mac, the layout is its own: a sources sidebar, a big Program viewer, with Preview, the transition desk and the overlay buttons beside it, the workspaces centred on top, the Mac menu bar, and Command-key shortcuts.
 
-02:37.409 --> 02:41.280
+02:39.432 --> 02:43.303
 Before you go live, pick your format.
 
-02:41.280 --> 02:44.439
+02:43.303 --> 02:46.462
 Open Settings, then Display.
 
-02:44.439 --> 02:51.785
+02:46.462 --> 02:53.808
 You can work in 720p, 1080p or 4K, at PAL rates — 25 and 50 — or NTSC rates — 29.
 
-02:51.785 --> 02:53.523
+02:53.808 --> 02:55.546
 97 and 59.
 
-02:53.523 --> 02:56.051
+02:55.546 --> 02:58.074
 94 — and film rates.
 
-02:56.051 --> 03:02.212
+02:58.074 --> 03:04.235
 For broadcast, there are interlaced formats too: 1080i50, 1080i59.
 
-03:02.212 --> 03:07.505
+03:04.235 --> 03:09.528
 94, 576i for PAL standard definition and 480i for NTSC.
 
-03:07.505 --> 03:13.271
+03:09.528 --> 03:15.294
 Pick what your venue, your TV station or your platform needs.
 
-03:15.071 --> 03:16.967
+03:17.094 --> 03:18.990
 Click Add Input.
 
-03:16.967 --> 03:40.198
+03:18.990 --> 03:42.221
 The window lists everything you can add: video files and playlists, cameras and capture cards, NDI sources, screen capture, streams and SRT, instant replay, stingers, images and logos, photo slideshows, PowerPoint and PDF, colours, bars and tone, audio inputs, titles, layouts with several layers, and video calls through FBI Call.
 
-03:40.198 --> 03:45.548
+03:42.221 --> 03:47.571
 Choose a type, pick the input number it should take, and click Add.
 
-03:45.548 --> 03:50.357
+03:47.571 --> 03:52.380
 Cameras and capture cards include USB-C and HDMI switchers.
 
-03:50.357 --> 03:54.150
+03:52.380 --> 03:56.173
 Video files can loop and play as a playlist.
 
-03:54.150 --> 04:00.110
+03:56.173 --> 04:02.133
 Layouts let you build picture-in-picture, side by side or multi-box screens.
 
-04:00.110 --> 04:03.225
+04:02.133 --> 04:05.248
 Chroma key removes a green screen.
 
-04:05.025 --> 04:07.967
+04:07.048 --> 04:09.990
 Click an input to put it in Preview.
 
-04:07.967 --> 04:14.279
+04:09.990 --> 04:16.302
 Then take it to Program with Cut — instant — or with a transition: Fade, Wipe, Dip or Zoom.
 
-04:14.279 --> 04:18.385
+04:16.302 --> 04:20.408
 Use the T-bar to transition by hand, at your own speed.
 
-04:18.385 --> 04:21.510
+04:20.408 --> 04:23.533
 Fade to Black takes everything off air.
 
-04:21.510 --> 04:25.861
+04:23.533 --> 04:27.884
 Shortcut: double-click an input to send it straight to air.
 
-04:27.661 --> 04:32.647
+04:29.684 --> 04:34.670
 Titles sit on top of the program in overlay channels — there are ten.
 
-04:32.647 --> 04:47.358
+04:34.670 --> 04:49.381
 Open the Titles workspace for the ready-made designs: lower thirds and name straps, breaking news, tickers, scoreboards, countdowns and clocks, live bugs, scripture cards, sermon series titles, social handles and comment cards.
 
-04:47.358 --> 04:52.652
+04:49.381 --> 04:54.675
 Edit the text, then press the overlay button to bring it on air, animated.
 
-04:52.652 --> 04:55.237
+04:54.675 --> 04:57.260
 Press it again to take it off.
 
-04:55.237 --> 05:00.038
+04:57.260 --> 05:02.061
 With the designer you can build your own titles in your own brand.
 
-05:01.838 --> 05:07.648
+05:03.861 --> 05:09.671
 In the Bible workspace, type a reference — for example John 3:16 — and press Enter.
 
-05:07.648 --> 05:16.150
+05:09.671 --> 05:18.173
 Twenty Bible versions are built in and work offline, and more versions like NKJV and NIV are available through licensed access.
 
-05:16.150 --> 05:22.939
+05:18.173 --> 05:24.962
 Click a verse to put it on screen; use the arrows or a presentation clicker to move through verses.
 
-05:22.939 --> 05:28.627
+05:24.962 --> 05:30.650
 In Songs, add your lyrics once and they split into slides with your chosen theme.
 
-05:28.627 --> 05:31.562
+05:30.650 --> 05:33.585
 In Slides, import PowerPoint or PDF.
 
-05:31.562 --> 05:40.125
+05:33.585 --> 05:42.148
 Scripture, songs and slides can go to the stream, to projectors — up to four screens — and to a pulpit display for the preacher.
 
-05:41.925 --> 05:45.677
+05:43.948 --> 05:47.700
 Every input with sound appears in the audio mixer.
 
-05:45.677 --> 05:50.519
+05:47.700 --> 05:52.542
 Set each level, mute, listen, and send it to the master or to buses.
 
-05:50.519 --> 05:56.087
+05:52.542 --> 05:58.110
 Each channel has EQ, and the master has a limiter so your stream never distorts.
 
-05:57.887 --> 06:02.963
+05:59.910 --> 06:04.986
 Now one of the most powerful features in FBI Live Studio: ISO recording.
 
-06:02.963 --> 06:06.589
+06:04.986 --> 06:08.612
 Most broadcast setups only record the final mix.
 
-06:06.589 --> 06:16.561
+06:08.612 --> 06:18.584
 FBI Live Studio can record every camera, every capture card, every NDI source and every video as its own separate file — at the same time as the program.
 
-06:16.561 --> 06:20.308
+06:18.584 --> 06:22.331
 Many professional switchers charge extra for this.
 
-06:20.308 --> 06:22.846
+06:22.331 --> 06:24.869
 Here it is built in, and free.
 
-06:22.846 --> 06:25.807
+06:24.869 --> 06:27.830
 Press MultiCorder in the control bar.
 
-06:25.807 --> 06:29.192
+06:27.830 --> 06:31.215
 Each input starts recording to its own file.
 
-06:29.192 --> 06:37.350
+06:31.215 --> 06:39.373
 Or, in Settings, Recording, tick 'Record every input separately with the program' and ISO starts whenever you press Record.
 
-06:37.350 --> 06:46.234
+06:39.373 --> 06:48.257
 Your files go into the Recordings folder, in a folder named ISO with the date and time, with one file per input, named after the input.
 
-06:46.234 --> 06:55.601
+06:48.257 --> 06:57.624
 After the service you can fix any shot, re-edit the whole programme in any editor, or cut highlights for social media from the camera you want.
 
-06:57.401 --> 07:00.246
+06:59.424 --> 07:02.269
 Press Record to record the program.
 
-07:00.246 --> 07:04.120
+07:02.269 --> 07:06.143
 Choose MP4 or another format in Settings, Recording.
 
-07:04.120 --> 07:08.599
+07:06.143 --> 07:10.622
 Snapshot saves a still of the program to the Snapshots folder.
 
-07:10.399 --> 07:14.009
+07:12.422 --> 07:16.032
 Open the Stream tab in the inspector.
 
-07:14.009 --> 07:29.557
+07:16.032 --> 07:31.580
 Add a destination — YouTube, Facebook, Instagram, TikTok, YouTube Shorts, Facebook Reels, Twitch, Kick, X, LinkedIn, Vimeo, Rumble, Trovo, DLive, Dailymotion, Restream, FBI Live, custom RTMP, or SRT.
 
-07:29.557 --> 07:36.704
+07:31.580 --> 07:38.727
 Paste your stream key, choose the picture — landscape or vertical — and press Stream.
 
-07:36.704 --> 07:43.851
+07:38.727 --> 07:45.874
 Every destination goes live together, and reconnects by itself if the internet drops.
 
-07:45.651 --> 07:51.872
+07:47.674 --> 07:53.895
 FBI Live Studio makes a vertical 9:16 picture at the same time as your landscape one.
 
-07:51.872 --> 08:00.082
+07:53.895 --> 08:02.105
 In Screens, open Vertical: choose smart crop or your own layout, and titles and verses are redrawn for tall screens.
 
-08:00.082 --> 08:07.714
+08:02.105 --> 08:09.737
 Send the vertical picture to Reels, Shorts, TikTok and Stories, to a fourth output screen, or out over NDI.
 
-08:09.514 --> 08:13.179
+08:11.537 --> 08:15.202
 NDI is built in — nothing extra to install.
 
-08:13.179 --> 08:16.111
+08:15.202 --> 08:18.134
 In Add Input, choose NDI source.
 
-08:16.111 --> 08:24.841
+08:18.134 --> 08:26.864
 Your network's NDI cameras, PTZ cameras, other vMix, OBS or TriCaster machines and phones appear with preview pictures.
 
-08:24.841 --> 08:35.769
+08:26.864 --> 08:37.792
 Choose low bandwidth for weak networks, low latency for cameras and talkback, audio only, a bigger buffer for busy Wi-Fi, or PsF for interlaced sources.
 
-08:35.769 --> 08:42.766
+08:37.792 --> 08:44.789
 To send out, go to the TV tab and turn on NDI output for the program or the vertical picture.
 
-08:44.566 --> 08:48.911
+08:46.589 --> 08:50.934
 The TV tab turns FBI Live Studio into a TV channel.
 
-08:48.911 --> 08:53.602
+08:50.934 --> 08:55.625
 Build a 24/7 playout schedule of videos and live inputs.
 
-08:53.602 --> 09:01.878
+08:55.625 --> 09:03.901
 Send it as an IPTV feed — MPEG transport stream over UDP, RTP or SRT, with your channel name — to a headend.
 
-09:01.878 --> 09:09.190
+09:03.901 --> 09:11.213
 Run an internet TV channel with HLS, share it on your local network, or upload it to a server.
 
-09:09.190 --> 09:13.121
+09:11.213 --> 09:15.144
 With a Blackmagic card, send it out over SDI.
 
-09:14.921 --> 09:20.568
+09:16.944 --> 09:22.591
 FBI Call lets remote guests join from a browser link — no app needed.
 
-09:20.568 --> 09:28.377
+09:22.591 --> 09:30.400
 The Social workspace brings YouTube, Facebook and Twitch comments in, so you can put them on screen.
 
-09:28.377 --> 09:34.791
+09:30.400 --> 09:36.814
 Stream input pulls in YouTube, RTMP, RTSP and HLS, plus SRT caller and listener.
 
-09:34.791 --> 09:40.438
+09:36.814 --> 09:42.461
 Instant replay shows any camera again at 100, 50 or 25 percent speed.
 
-09:42.238 --> 09:49.862
+09:44.261 --> 09:51.885
 Settings has Display, Outputs and NDI and SRT, Options, Performance, Recording, Audio, Shortcuts and About.
 
-09:49.862 --> 09:57.613
+09:51.885 --> 09:59.636
 Performance shows your graphics chip and video encoder — FBI Live Studio uses your GPU to encode when it can.
 
-09:57.613 --> 10:04.212
+09:59.636 --> 10:06.235
 Low latency capture, high input performance mode, and keep-the-computer-awake are all here.
 
-10:04.212 --> 10:11.515
+10:06.235 --> 10:13.538
 The control bar shows CPU and render time live, and warns you when the computer is close to its limit.
 
-10:13.315 --> 10:15.293
+10:15.338 --> 10:17.316
 Let's put it together.
 
-10:15.293 --> 10:17.796
+10:17.316 --> 10:19.819
 Add your cameras and countdown.
 
-10:17.796 --> 10:20.123
+10:19.819 --> 10:22.146
 Turn on MultiCorder for ISO.
 
-10:20.123 --> 10:25.244
+10:22.146 --> 10:27.267
 Start the stream to YouTube and Facebook, and the vertical stream to TikTok.
 
-10:25.244 --> 10:35.195
+10:27.267 --> 10:37.218
 Run the countdown, cut to the worship camera, bring in song lyrics, show the scripture, put the preacher's name on a lower third, and fade to black at the end.
 
-10:35.195 --> 10:40.839
+10:37.218 --> 10:42.862
 You now have the live stream, the program recording and every camera on its own file.
 
-10:42.639 --> 10:44.718
+10:44.662 --> 10:46.741
 That's FBI Live Studio.
 
-10:44.718 --> 10:47.153
+10:46.741 --> 10:49.176
 Download it free at download.
 
-10:47.153 --> 10:48.222
+10:49.176 --> 10:50.245
 fbigh.
 
-10:48.222 --> 10:49.172
+10:50.245 --> 10:51.195
 com.
 
-10:49.172 --> 10:53.745
+10:51.195 --> 10:55.768
 FBI Live Studio is the property of Film Beyond Imagination — FBI.
 
-10:53.745 --> 10:55.824
+10:55.768 --> 10:57.847
 Thank you for watching.
