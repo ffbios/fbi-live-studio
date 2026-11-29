@@ -149,6 +149,11 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 .tut .note{color:var(--mute);font-size:.85rem;margin-top:14px}
 @media (max-width:900px){.tut{grid-template-columns:1fr}.tut ol{max-height:none}}
 /* film */
+.ostabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ostabs button{all:unset;cursor:pointer;padding:9px 16px;border-radius:8px;border:1px solid var(--line);color:var(--mute);font-weight:700;font-size:.92rem}
+.ostabs button:hover,.ostabs button:focus-visible{color:var(--paper)}
+.ostabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#120f06}
+
 .film{display:grid;grid-template-columns:1fr 1.6fr;gap:44px;align-items:center}
 .film>*{min-width:0}
 .film video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;aspect-ratio:16/9;height:auto}
@@ -268,11 +273,14 @@ footer a{color:var(--paper)}
   <div class="wrap film">
     <div class="sec-head" style="margin:0">
       <span class="chan"><i>CH 00</i> The film</span>
-      <h2>See it in <span class="gold">under 2 minutes</span></h2>
-      <p class="lede">A quick tour of everything in the box, including what's new in 2.4: vertical 9:16, NDI® and TV playout. Every screen in it is the real app.</p>
+      <h2>See it in <span class="gold">2 minutes</span></h2>
+      <p class="lede">A quick tour of everything in the box: switching, ISO recording of every camera, church presentation, vertical 9:16, NDI® and TV playout. Pick your computer. Every screen in it is the real app.</p>
+      <div class="ostabs" role="tablist" aria-label="Choose a film">
+        <button type="button" role="tab" data-os="windows">Windows</button><button type="button" role="tab" data-os="mac">Mac</button><button type="button" role="tab" data-os="linux">Linux</button><button type="button" role="tab" data-os="all">All platforms</button>
+      </div>
     </div>
-    <video controls preload="metadata" playsinline poster="media/pitch-poster.jpg">
-      <source src="media/pitch.mp4" type="video/mp4">
+    <video id="filmVideo" controls preload="metadata" playsinline poster="media/pitch-windows-poster.jpg">
+      <source src="media/pitch-windows.mp4" type="video/mp4">
     </video>
   </div>
 </section>
@@ -798,6 +806,14 @@ footer a{color:var(--paper)}
 })();
 </script>
 <script>
+// Film: one pitch video per platform; opens on the visitor's own system.
+(() => {
+  const v = document.getElementById('filmVideo'), tabs = document.querySelectorAll('.ostabs button');
+  const src = { windows: 'pitch-windows', mac: 'pitch-mac', linux: 'pitch-linux', all: 'pitch' };
+  const pick = os => { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.os === os)); if (v.dataset.os === os) return; v.dataset.os = os; v.poster = 'media/' + (os === 'all' ? 'pitch-poster' : src[os] + '-poster') + '.jpg'; v.querySelector('source').src = 'media/' + src[os] + '.mp4'; v.load(); };
+  tabs.forEach(b => b.addEventListener('click', () => pick(b.dataset.os)));
+  const ua = navigator.userAgent; pick(/Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : 'windows');
+})();
 // Tutorial chapters: jump the video to the chapter's time.
 document.querySelectorAll('#tutorial ol button').forEach(b => b.addEventListener('click', () => { const v = document.getElementById('tutVideo'); v.currentTime = +b.dataset.t; v.play(); }));
 </script>
