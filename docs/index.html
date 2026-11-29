@@ -137,6 +137,17 @@ section{padding-block:88px;border-top:1px solid var(--line)}
 @media (max-width:980px){.platforms{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:600px){.platforms{grid-template-columns:repeat(2,1fr)}}
 
+/* tutorial */
+.tut{display:grid;grid-template-columns:1.7fr 1fr;gap:36px;align-items:start}
+.tut>*{min-width:0}
+.tut video{width:100%;border-radius:10px;border:1px solid var(--line);background:#000;aspect-ratio:16/9;height:auto}
+.tut ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:560px;overflow:auto}
+.tut ol button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;width:100%;padding:9px 12px;border-radius:8px;color:var(--paper);font-weight:600;font-size:.95rem}
+.tut ol button:hover,.tut ol button:focus-visible{background:rgba(255,255,255,.06)}
+.tut ol button time{color:var(--mute);font-variant-numeric:tabular-nums;min-width:3.2em}
+.tut ol button.hot{background:rgba(216,180,80,.12)}.tut ol button.hot b{color:var(--gold)}
+.tut .note{color:var(--mute);font-size:.85rem;margin-top:14px}
+@media (max-width:900px){.tut{grid-template-columns:1fr}.tut ol{max-height:none}}
 /* film */
 .film{display:grid;grid-template-columns:1fr 1.6fr;gap:44px;align-items:center}
 .film>*{min-width:0}
@@ -211,6 +222,7 @@ footer a{color:var(--paper)}
       <a href="#church">Church</a>
       <a href="#stream">Streaming</a>
       <a href="#tv">TV &amp; NDI</a>
+      <a href="#tutorial">Tutorial</a>
       <a href="#controls">Pro controls</a>
       <a href="#mac">Mac</a>
       <a href="#faq">FAQ</a>
@@ -232,6 +244,7 @@ footer a{color:var(--paper)}
       <div class="cta">
         <a class="btn btn-gold" href="#download">Download for your computer</a>
         <a class="btn btn-line" href="#film">Watch the 2-minute film</a>
+        <a class="btn btn-line" href="#tutorial">Full tutorial</a>
       </div>
       <p class="cta-note">Version 2.4.2 for Mac · 2.4.1 for Windows and Linux · No account, no watermark, no subscription</p>
     </div>
@@ -261,6 +274,47 @@ footer a{color:var(--paper)}
     <video controls preload="metadata" playsinline poster="media/pitch-poster.jpg">
       <source src="media/pitch.mp4" type="video/mp4">
     </video>
+  </div>
+</section>
+
+<!-- ================= TUTORIAL ================= -->
+<section id="tutorial">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>GUIDE</i> Full tutorial</span>
+      <h2>Learn the whole studio in <span class="gold">11 minutes</span></h2>
+      <p class="lede">A step-by-step walkthrough with voiceover: install, the screen, switching, titles, Bible and songs, streaming, vertical video, NDI®, TV playout, and ISO recording, where every camera is recorded to its own file. Click a chapter to jump straight to it.</p>
+    </div>
+    <div class="tut">
+      <video id="tutVideo" controls preload="metadata" playsinline poster="media/tutorial-poster.jpg">
+        <source src="media/tutorial.mp4" type="video/mp4">
+        <track kind="subtitles" src="media/tutorial.vtt" srclang="en" label="English">
+      </video>
+      <div>
+      <ol aria-label="Tutorial chapters">
+        <li><button type="button" data-t="10"><time>0:10</time>Welcome</button></li>
+        <li><button type="button" data-t="42"><time>0:42</time>Download and install</button></li>
+        <li><button type="button" data-t="77"><time>1:17</time>A tour of the screen</button></li>
+        <li><button type="button" data-t="156"><time>2:36</time>Choosing your format</button></li>
+        <li><button type="button" data-t="194"><time>3:14</time>Adding inputs</button></li>
+        <li><button type="button" data-t="244"><time>4:04</time>Switching</button></li>
+        <li><button type="button" data-t="266"><time>4:26</time>Overlays and titles</button></li>
+        <li><button type="button" data-t="300"><time>5:00</time>Church: Bible, songs and slides</button></li>
+        <li><button type="button" data-t="340"><time>5:40</time>Audio</button></li>
+        <li><button type="button" data-t="356" class="hot"><time>5:56</time>ISO recording and MultiCorder <b>★</b></button></li>
+        <li><button type="button" data-t="416"><time>6:56</time>Recording the program</button></li>
+        <li><button type="button" data-t="429"><time>7:09</time>Streaming everywhere</button></li>
+        <li><button type="button" data-t="464"><time>7:44</time>Vertical 9:16</button></li>
+        <li><button type="button" data-t="488"><time>8:08</time>NDI in and out</button></li>
+        <li><button type="button" data-t="523"><time>8:43</time>TV playout</button></li>
+        <li><button type="button" data-t="553"><time>9:13</time>Bring the world in</button></li>
+        <li><button type="button" data-t="581"><time>9:41</time>Settings and performance</button></li>
+        <li><button type="button" data-t="612"><time>10:12</time>A full service, start to finish</button></li>
+        <li><button type="button" data-t="641"><time>10:41</time>Close</button></li>
+      </ol>
+      <p class="note">© 2026 Film Beyond Imagination (FBI). All rights reserved. This tutorial may not be copied, re-uploaded or sold without written permission.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -742,6 +796,10 @@ footer a{color:var(--paper)}
     });
   }).catch(function () {});
 })();
+</script>
+<script>
+// Tutorial chapters: jump the video to the chapter's time.
+document.querySelectorAll('#tutorial ol button').forEach(b => b.addEventListener('click', () => { const v = document.getElementById('tutVideo'); v.currentTime = +b.dataset.t; v.play(); }));
 </script>
 </body>
 </html>
