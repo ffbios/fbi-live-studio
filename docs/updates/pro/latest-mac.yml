@@ -1,8 +1,8 @@
-version: 1.0.6
+version: 1.0.7
 files:
-  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.6/FBI-Live-Studio-Pro-1.0.6-arm64.dmg
-    sha512: cCFSJBiEtzWOqeFwnLc4MfPCivpY1n/hkaAeEvwscAoTc0j+O7mJEqEfKKo/4ENi4EJS5vvgeLl/5JizhAOy+Q==
-    size: 204499625
-path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.6/FBI-Live-Studio-Pro-1.0.6-arm64.dmg
-sha512: cCFSJBiEtzWOqeFwnLc4MfPCivpY1n/hkaAeEvwscAoTc0j+O7mJEqEfKKo/4ENi4EJS5vvgeLl/5JizhAOy+Q==
-releaseDate: '2026-11-30T21:32:21.818Z'
+  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-x64.dmg
+    sha512: 3Ecfl0jg77AfIgIIbcNUb8A1OySAqQeohDIDCvPein9bp8xbAPU+oMirgxgIKtFuZj8efdGb/vy1qnvtoTgSXQ==
+    size: 215816178
+path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-x64.dmg
+sha512: 3Ecfl0jg77AfIgIIbcNUb8A1OySAqQeohDIDCvPein9bp8xbAPU+oMirgxgIKtFuZj8efdGb/vy1qnvtoTgSXQ==
+releaseDate: '2026-12-01T00:25:36.170Z'
