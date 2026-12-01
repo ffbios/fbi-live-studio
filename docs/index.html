@@ -93,6 +93,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (min-width:1100px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:24px}.hero .stats{grid-column:1/-1}.packshot{margin:0 -60px 0 0}.hero h1{font-size:clamp(3.4rem,6.4vw,6.6rem)}}
 .monitor{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;box-shadow:0 40px 120px -40px rgba(216,180,80,.25),0 30px 60px -30px #000}
 .monitor img{border-radius:6px;width:100%;height:auto}
+.monitor video{border-radius:6px;width:100%;height:auto;display:block;background:#000;aspect-ratio:16/9}
+.monitor.vertical{max-width:380px;justify-self:center}
+.monitor.vertical video{aspect-ratio:9/16}
+.newrow{margin-bottom:56px}
+.newrow .feat{margin-bottom:18px}
 .tally{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding:6px 4px 2px;border-top:3px solid var(--red);font:700 .72rem var(--body);letter-spacing:.16em;text-transform:uppercase}
 .tally span:first-child{color:var(--red)}
 .tally span:last-child{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:500}
@@ -284,6 +289,7 @@ footer a{color:var(--paper)}
       <div class="cta">
         <a class="btn btn-gold" href="#pro-download">Download Pro</a>
         <a class="btn btn-line" href="#pro-film">Watch the film</a>
+        <a class="btn btn-line" href="#pro-new">What's new</a>
         <a class="btn btn-line" href="#pro-phone">Get the phone app</a>
         <a class="btn btn-line" href="#free">Free version</a>
       </div>
@@ -315,6 +321,68 @@ footer a{color:var(--paper)}
     <video controls preload="metadata" playsinline poster="media/pro-pitch-poster.jpg">
       <source src="media/pro-pitch.mp4" type="video/mp4">
     </video>
+  </div>
+</section>
+
+<!-- ================= WHAT'S NEW ================= -->
+<section id="pro-new">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="chan"><i>NEW</i> Pro 1.0.8 · FBI Cam 0.5</span>
+      <h2>What's <span class="gold">new</span></h2>
+      <p class="lede">Picture-in-picture you design by hand, logos anywhere, motion backgrounds, LED walls and Stream Deck in the studio. Picture styles, log, vertical video and recording on its own in the phone app. Every video below is the real app, recorded as it runs.</p>
+    </div>
+
+    <div class="split newrow">
+      <div class="monitor"><video controls preload="none" playsinline poster="media/new-pro-pip.jpg"><source src="media/new-pro-pip.mp4" type="video/mp4"></video><div class="tally pv"><span>Studio</span><span>Picture-in-picture · Arrange</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Picture-in-picture, designed by hand</h3><p>Add input › Layout › <b>Design your own</b> opens the Arrange editor on a big picture.</p>
+          <ul><li>Drag a box anywhere; it snaps to the edges, the centre, the safe area and the other boxes</li><li>Pull a corner to resize and the shape is kept (Shift stretches); arrow keys nudge</li><li>12 ready-made layouts: interview, side by side, circle cam, slides + cam, 3-up, 4-up, gallery of 6…</li><li>Square, rounded or circle boxes with border, shadow and opacity; up to 6 boxes</li></ul></div>
+        <div class="feat"><h3>Any background</h3><p>Colour, gradient, a moving background, a blurred copy of a camera, a picture, or another input, with a Darken slider so the boxes stand out.</p></div>
+      </div>
+    </div>
+
+    <div class="split flip newrow">
+      <div class="monitor"><video controls preload="none" playsinline poster="media/new-pro-logo.jpg"><source src="media/new-pro-logo.mp4" type="video/mp4"></video><div class="tally"><span>On air</span><span>Logo on Overlay 1</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Your logo, exactly where you want it</h3><p>Add input › <b>Logo / station bug</b>: choose a PNG and it lands small in the corner, ready on a free Overlay button.</p>
+          <ul><li>Drag it anywhere over the live program; it snaps to the edges and centre</li><li>Quick corners, size and opacity</li><li>Press the Overlay button to put it on air over every shot</li><li>Any input can be moved and sized the same way (Move &amp; size…)</li></ul></div>
+      </div>
+    </div>
+
+    <div class="split newrow">
+      <div class="monitor"><video controls preload="none" playsinline poster="media/new-pro-motion.jpg"><source src="media/new-pro-motion.mp4" type="video/mp4"></video><div class="tally pv"><span>Studio</span><span>Motion background</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Motion backgrounds</h3><p>Ten slowly moving styles: lava, aurora, ocean, worship gold and purple, FBI studio, sunset, forest, soft grey, bokeh lights and light rays. Choose your own colours and speed. Use them on their own, behind picture-in-picture, or behind lyrics and scripture.</p></div>
+      </div>
+    </div>
+
+    <div class="split flip newrow">
+      <div class="monitor"><video controls preload="none" playsinline poster="media/new-pro-studio.jpg"><source src="media/new-pro-studio.mp4" type="video/mp4"></video><div class="tally pv"><span>Studio</span><span>Phones · LED walls · Stream Deck</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Phones that just connect</h3><p>If Windows Firewall is blocking phones (a "Cancel" on the Windows security box, or a Wi-Fi set as Public), Add input › Phone camera says so and <b>Allow phones</b> fixes it in one click. Phones still need the pairing code.</p></div>
+        <div class="feat"><h3>LED walls and projectors</h3><p>Give each output its own slice of the picture (halves, thirds or a custom slice), with colour correction, soft blended edges where projectors overlap, and mirror for rear projection.</p></div>
+        <div class="feat"><h3>Stream Deck and remote buttons</h3><p>With Bitfocus Companion, Stream Deck buttons can cut, auto, send inputs to Preview or Program, toggle overlays, fade to black, change slides, and start or stop streaming and recording. Web pages can't press them.</p></div>
+      </div>
+    </div>
+
+    <div class="split newrow">
+      <div class="monitor"><video controls preload="none" playsinline poster="media/new-cam-landscape.jpg"><source src="media/new-cam-landscape.mp4" type="video/mp4"></video><div class="tally"><span>FBI Cam 0.5</span><span>Android</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Camera only: no studio needed</h3><p>Open FBI Cam and press <b>Camera only</b>: the full camera, recording master files on the phone. When you get near the studio, connect without stopping the camera or the recording; the phone tells you when the studio is nearby.</p></div>
+        <div class="feat"><h3>Picture styles and log</h3>
+          <ul><li><b>FX Cine</b>: soft film tones and gentle skin colour, in the spirit of S-Cinetone on Sony's FX3 and FX6</li><li><b>FX Vivid</b>: punchier contrast and richer colour</li><li><b>Log</b>: a flat S-Log3-style curve for grading later, made inside the camera where the phone allows it, with View Assist so you still see a normal picture</li><li><b>Portrait</b>: warm, clean, soft skin with a gentle glow, in the spirit of Canon's portrait style, with background blur on phones that support it</li><li><b>Mono</b>: rich black and white</li></ul></div>
+        <div class="feat"><h3>A REC you can trust</h3><p>Recording works on every phone's encoder (including MediaTek, Tecno and Infinix). While it records, a red REC clock runs at the top, the timecode turns red, and the histogram, zebra and focus peaking are live.</p></div>
+      </div>
+    </div>
+
+    <div class="split flip newrow">
+      <div class="monitor vertical"><video controls preload="none" playsinline poster="media/new-cam-vertical.jpg"><source src="media/new-cam-vertical.mp4" type="video/mp4"></video><div class="tally pv"><span>Vertical</span><span>9:16</span></div></div>
+      <div class="feats">
+        <div class="feat"><h3>Vertical 9:16</h3><p>FORMAT › Vertical 9:16 turns the camera upright for Reels, TikTok and Shorts, up to 1080 × 1920. Every picture style works in vertical too, and it goes to the studio upright.</p></div>
+        <div class="feat"><h3>Steadier on air</h3><p>If a graphics-chip encoder fails mid-stream, Pro switches to the processor encoder and keeps streaming. If the studio window ever crashes, it reopens straight away with your show.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -390,7 +458,7 @@ footer a{color:var(--paper)}
       <div class="os" data-os="android">
         <h3>Android</h3>
         <p><b>FBI Cam 0.5</b>. Android 8 or newer, including Samsung, Pixel, Tecno, Infinix and Huawei (EMUI). Tap the file when it has downloaded and allow “Install unknown apps” for your browser.</p>
-        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Cam-Android.apk">Download for Android <small>.apk</small></a></div>
+        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Cam-Android.apk">Download for Android <small>.apk</small></a></div>
       </div>
       <div class="os" data-os="iphone">
         <h3>iPhone</h3>
@@ -407,33 +475,33 @@ footer a{color:var(--paper)}
     <div class="sec-head">
       <span class="chan"><i>PRO 05</i> Download Pro</span>
       <h2>FBI Live Studio <span class="gold">Pro</span> for your computer</h2>
-      <p class="lede">Version 1.0.7. It installs next to the free FBI Live Studio and keeps its own settings. The first time it opens, it asks for your licence key.</p>
+      <p class="lede">Version 1.0.8. It installs next to the free FBI Live Studio and keeps its own settings. The first time it opens, it asks for your licence key.</p>
     </div>
     <div class="dl">
       <div class="os" data-os="win">
         <span class="yours">Your computer</span>
         <h3>Windows</h3>
-        <p><b>Pro 1.0.7</b>. Windows 10 and 11, 64-bit. If SmartScreen warns about an unknown app, click More info, then Run anyway.</p>
-        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-Setup-1.0.7-x64.exe">Download Pro for Windows <small>.exe</small></a></div>
+        <p><b>Pro 1.0.8</b>. Windows 10 and 11, 64-bit. If SmartScreen warns about an unknown app, click More info, then Run anyway.</p>
+        <div class="links"><a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-Setup-1.0.8-x64.exe">Download Pro for Windows <small>.exe</small></a></div>
       </div>
       <div class="os" data-os="mac">
         <span class="yours">Your computer</span>
         <h3>Mac</h3>
-        <p><b>Pro 1.0.7</b>. macOS 12 Monterey or newer. The first time, right-click the app and choose Open.</p>
+        <p><b>Pro 1.0.8</b>. macOS 12 Monterey or newer. The first time, right-click the app and choose Open.</p>
         <div class="links">
-          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-arm64.dmg">Apple chip (M1–M4) <small>.dmg</small></a>
-          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-x64.dmg">Intel Mac <small>.dmg</small></a>
+          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-arm64.dmg">Apple chip (M1–M4) <small>.dmg</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-x64.dmg">Intel Mac <small>.dmg</small></a>
         </div>
       </div>
       <div class="os" data-os="linux">
         <span class="yours">Your computer</span>
         <h3>Linux</h3>
-        <p><b>Pro 1.0.7</b>. AppImage runs anywhere; the .deb suits Ubuntu, Debian and Mint. Also built for ARM64.</p>
+        <p><b>Pro 1.0.8</b>. AppImage runs anywhere; the .deb suits Ubuntu, Debian and Mint. Also built for ARM64.</p>
         <div class="links">
-          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-x86_64.AppImage">AppImage <small>x64</small></a>
-          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-amd64.deb">.deb <small>x64</small></a>
-          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-arm64.AppImage">AppImage <small>ARM64</small></a>
-          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.7/FBI-Live-Studio-Pro-1.0.7-arm64.deb">.deb <small>ARM64</small></a>
+          <a class="btn btn-gold" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-x86_64.AppImage">AppImage <small>x64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-amd64.deb">.deb <small>x64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-arm64.AppImage">AppImage <small>ARM64</small></a>
+          <a class="btn btn-line" href="https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.8/FBI-Live-Studio-Pro-1.0.8-arm64.deb">.deb <small>ARM64</small></a>
         </div>
       </div>
     </div>
