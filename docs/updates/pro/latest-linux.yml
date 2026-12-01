@@ -1,12 +1,12 @@
-version: 1.0.9
+version: 1.0.10
 files:
-  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.9/FBI-Live-Studio-Pro-1.0.9-x86_64.AppImage
-    sha512: JuEB2xUy94rieRg3zb0b2rQsiOR5424aN1LCvh8Xct7QNc7dHB43kP4jhcp0ka2RIEkoWJC4Ziiq3/oqY1my+w==
-    size: 221047691
-    blockMapSize: 232351
-  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.9/FBI-Live-Studio-Pro-1.0.9-amd64.deb
-    sha512: cJHcB9im0JPynBueo0KP/Nz8gJHk4NmdXxYt5LUqE+Zl3QpWr3gNDp2vrUGg4kQhc3YHShMQ7Gn4alEG+3qG/g==
-    size: 182114972
-path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.9/FBI-Live-Studio-Pro-1.0.9-x86_64.AppImage
-sha512: JuEB2xUy94rieRg3zb0b2rQsiOR5424aN1LCvh8Xct7QNc7dHB43kP4jhcp0ka2RIEkoWJC4Ziiq3/oqY1my+w==
-releaseDate: '2026-12-01T09:27:36.131Z'
+  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.10/FBI-Live-Studio-Pro-1.0.10-x86_64.AppImage
+    sha512: hRJIDnqFPXIbmDv/i2Hm5F3UQiLXANGfUeBriNFDEVLJwfI+PbL3Wv5JlEKgBE0znOUBMWXFg9nTVIbdk8KImg==
+    size: 230158160
+    blockMapSize: 241508
+  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.10/FBI-Live-Studio-Pro-1.0.10-amd64.deb
+    sha512: oh+69QI3dc3+R3ennvXXhBWpN+y+mTl59o8bcXuzGwZVJGYcCxDZJaWXeRZ6EXwwVhDEOKrIZVwk90zvIo1OAQ==
+    size: 191370932
+path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.10/FBI-Live-Studio-Pro-1.0.10-x86_64.AppImage
+sha512: hRJIDnqFPXIbmDv/i2Hm5F3UQiLXANGfUeBriNFDEVLJwfI+PbL3Wv5JlEKgBE0znOUBMWXFg9nTVIbdk8KImg==
+releaseDate: '2026-12-01T13:44:30.255Z'

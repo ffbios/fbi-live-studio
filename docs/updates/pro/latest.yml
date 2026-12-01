@@ -1,8 +1,8 @@
-version: 1.0.9
+version: 1.0.10
 files:
-  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.9/FBI-Live-Studio-Pro-Setup-1.0.9-x64.exe
-    sha512: XCcwPBs4FkAgDetMVAsczBwUuvShJWfcmFKQ0M4S7qEoE9NsiXXChaQFbhrSC/2uSbqMyz6tAiYXES7OQPOy1Q==
-    size: 196713121
-path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.9/FBI-Live-Studio-Pro-Setup-1.0.9-x64.exe
-sha512: XCcwPBs4FkAgDetMVAsczBwUuvShJWfcmFKQ0M4S7qEoE9NsiXXChaQFbhrSC/2uSbqMyz6tAiYXES7OQPOy1Q==
-releaseDate: '2026-12-01T09:41:52.159Z'
+  - url: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.10/FBI-Live-Studio-Pro-Setup-1.0.10-x64.exe
+    sha512: OQuCbgyccAILptuIgA3Vn2/WpCZ0mcXmhGOhHVnb6jGNO7TWURtCVcmQT7uIXMAO3tyovmYWaOPR0gItoc5gVA==
+    size: 205807639
+path: https://github.com/ffbios/fbi-live-studio/releases/download/pro-v1.0.10/FBI-Live-Studio-Pro-Setup-1.0.10-x64.exe
+sha512: OQuCbgyccAILptuIgA3Vn2/WpCZ0mcXmhGOhHVnb6jGNO7TWURtCVcmQT7uIXMAO3tyovmYWaOPR0gItoc5gVA==
+releaseDate: '2026-12-01T13:47:10.986Z'
