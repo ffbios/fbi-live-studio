@@ -251,6 +251,11 @@ footer{border-top:1px solid var(--line);padding-block:36px 48px;color:var(--mute
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:center}
 footer .powered{font:700 .8rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 footer a{color:var(--paper)}
+.dlcount{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:7px 15px;border:1px solid rgba(216,180,80,.4);border-radius:999px;background:rgba(216,180,80,.08);color:var(--gold,#d8b450);font-size:.92rem;font-weight:700;letter-spacing:.01em}
+.dlcount b{color:#fff;font-variant-numeric:tabular-nums}
+.dlcount[hidden]{display:none}
+.dlc-dot{width:8px;height:8px;border-radius:50%;background:#3fcf7f;box-shadow:0 0 0 0 rgba(63,207,127,.6);animation:dlcpulse 2s infinite}
+@keyframes dlcpulse{0%{box-shadow:0 0 0 0 rgba(63,207,127,.5)}70%{box-shadow:0 0 0 7px rgba(63,207,127,0)}100%{box-shadow:0 0 0 0 rgba(63,207,127,0)}}
 </style>
 </head>
 <body>
@@ -294,6 +299,7 @@ footer a{color:var(--paper)}
         <a class="btn btn-line" href="#free">Free version</a>
       </div>
       <p class="cta-note">Version 1.0 for Windows, Mac and Linux · FBI Cam for Android and iPhone · Needs a licence key</p>
+      <p class="dlcount" hidden><span class="dlc-dot"></span><b>0</b> downloads and counting</p>
     </div>
     <figure class="packshot">
       <img src="media/pro-hero.jpg" width="1920" height="1043" alt="FBI Live Studio Pro on a studio monitor with an iPhone and an Android phone as cameras; the iPhone shows ON AIR.">
@@ -572,6 +578,7 @@ footer a{color:var(--paper)}
         <a class="btn btn-line" href="#tutorial">Full tutorial</a>
       </div>
       <p class="cta-note">Version 2.4.5 for Windows, Mac and Linux · No account, no watermark, no subscription</p>
+      <p class="dlcount" hidden><span class="dlc-dot"></span><b>0</b> downloads and counting</p>
     </div>
     <figure class="packshot">
       <img src="media/pack-suite.jpg" width="1920" height="1080" alt="FBI Live Studio on a studio monitor and a laptop, with John 3:16 live on the program and the FBI Live Studio box beside them.">
@@ -1223,6 +1230,24 @@ document.querySelectorAll('#tutorial ol button').forEach(b => b.addEventListener
   }
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   window.addEventListener('hashchange', show); show();
+})();
+</script>
+<script>
+// Download counter: shows how many people have downloaded from this site, and counts each download click.
+(() => {
+  var API='https://fbi-downloads-counter-production.up.railway.app';
+  var els=[].slice.call(document.querySelectorAll('.dlcount'));
+  var cur=0;
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function render(n){ if(typeof n!=='number'||n<0) return; cur=n; if(n>0){ els.forEach(function(e){ e.querySelector('b').textContent=fmt(n); e.hidden=false; }); } }
+  fetch(API+'/count').then(function(r){return r.json();}).then(function(d){ render(d.count||0); }).catch(function(){});
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href*="releases/download/"]');
+    if(!a) return;
+    fetch(API+'/hit',{method:'POST',headers:{'X-FBI':'download'},keepalive:true})
+      .then(function(r){return r.json();}).then(function(d){ render(d.count); })
+      .catch(function(){ render(cur+1); });
+  });
 })();
 </script>
 </body>
